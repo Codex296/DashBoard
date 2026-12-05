@@ -84,7 +84,7 @@ If the frontend is deployed to Vercel without `VITE_API_BASE_URL` pointing to a 
 
 ### Step 1 — Deploy the Express + SQLite Backend on Render
 1. In **Render**, create a new **Web Service** connected to `Codex296/DashBoard` (or use the included `render.yaml` blueprint).
-2. **Build Command:** `npm install && npm run build:server`
+2. **Build Command:** `npm install --include=dev && npm run build:server`
 3. **Start Command:** `npm start`
 4. **Health Check Path:** `/api/health`
 5. **Persistent Disk:** Mount a persistent disk at `/var/data`.
