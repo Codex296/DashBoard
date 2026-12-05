@@ -23,7 +23,10 @@ export function createApp(options: AppOptions): Express {
   const origin =
     corsOriginEnv === '*'
       ? true
-      : corsOriginEnv.split(',').map((item) => item.trim()).filter(Boolean);
+      : corsOriginEnv
+          .split(',')
+          .map((item) => item.trim().replace(/\/+$/, ''))
+          .filter(Boolean);
 
   app.use(
     cors({
@@ -43,26 +46,38 @@ export function createApp(options: AppOptions): Express {
   const controller = createSosController(db, sosService);
   app.get('/health', controller.getHealth);
 
+  // Unknown /api/* routes always return JSON 404 (never HTML)
+  app.use('/api', (_req, res) => {
+    res.status(404).json({ ok: false, error: 'Not found' });
+  });
+
   // Serve built React frontend in production (or when staticDir exists and serveStatic is enabled)
   const shouldServeStatic =
     options.serveStatic ?? process.env.NODE_ENV === 'production';
 
-  if (shouldServeStatic) {
-    const staticDir =
-      options.staticDir ?? path.resolve(process.cwd(), 'dist', 'client');
+  const staticDir =
+    options.staticDir ?? path.resolve(process.cwd(), 'dist', 'client');
 
-    if (fs.existsSync(staticDir)) {
-      app.use(express.static(staticDir));
+  if (shouldServeStatic && fs.existsSync(staticDir)) {
+    app.use(express.static(staticDir));
 
-      // SPA fallback for non-API routes
-      app.get('*', (req, res, next) => {
-        if (req.path.startsWith('/api/') || req.path === '/health') {
-          next();
-          return;
-        }
-        res.sendFile(path.join(staticDir, 'index.html'));
+    // SPA fallback for non-API routes
+    app.get('*', (req, res, next) => {
+      if (req.path.startsWith('/api/') || req.path === '/health') {
+        next();
+        return;
+      }
+      res.sendFile(path.join(staticDir, 'index.html'));
+    });
+  } else {
+    app.get('/', (_req, res) => {
+      res.status(200).json({
+        ok: true,
+        service: 'hoplink-dispatch-api',
+        health: '/api/health',
+        sos: '/api/sos',
       });
-    }
+    });
   }
 
   app.use(errorHandler);

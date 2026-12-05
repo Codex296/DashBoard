@@ -356,4 +356,23 @@ describe('HopLink Backend API', () => {
     expect(listRes.body.alerts).toHaveLength(1);
     expect(listRes.body.alerts[0].packetId).toBe('persist-1');
   });
+
+  it('returns JSON 404 for unknown /api/* routes and sets CORS headers for Vercel origin', async () => {
+    const app = createApp({
+      db,
+      serveStatic: false,
+      corsOrigin: 'https://hoplink-dashboard.vercel.app/',
+    });
+
+    const notFoundRes = await request(app)
+      .get('/api/does-not-exist')
+      .set('Origin', 'https://hoplink-dashboard.vercel.app');
+
+    expect(notFoundRes.status).toBe(404);
+    expect(notFoundRes.headers['content-type']).toMatch(/application\/json/);
+    expect(notFoundRes.headers['access-control-allow-origin']).toBe(
+      'https://hoplink-dashboard.vercel.app'
+    );
+    expect(notFoundRes.body).toEqual({ ok: false, error: 'Not found' });
+  });
 });

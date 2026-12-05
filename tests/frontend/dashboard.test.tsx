@@ -260,4 +260,22 @@ describe('HopLink Frontend Dashboard', () => {
     expect(screen.getByTestId('feed-item-pkt-1')).toBeInTheDocument();
     expect(screen.getByTestId('feed-item-pkt-2')).toBeInTheDocument();
   });
+
+  it('shows Backend Disconnected when API returns HTML instead of JSON', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => {
+        return new Response('<!doctype html><html><body>SPA</body></html>', {
+          status: 200,
+          headers: { 'Content-Type': 'text/html' },
+        });
+      })
+    );
+
+    render(<App />);
+
+    await waitFor(() => {
+      expect(screen.getByTestId('backend-status-badge')).toHaveTextContent('Backend Disconnected');
+    });
+  });
 });
