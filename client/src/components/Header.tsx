@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { Radio, RefreshCw, Wifi, WifiOff, Clock, Activity } from 'lucide-react';
+import { Radio, RefreshCw, Wifi, WifiOff, Clock, Activity, Presentation, FlaskConical } from 'lucide-react';
 import { BackendConnectionStatus } from '../types/alert';
 import { formatTimeShort } from '../utils/formatters';
 
-export type DashboardTab = 'operations' | 'analytics' | 'history' | 'status';
+export type DashboardTab = 'operations' | 'analytics' | 'history' | 'status' | 'judge';
 
 interface HeaderProps {
   backendStatus: BackendConnectionStatus;
@@ -13,6 +13,8 @@ interface HeaderProps {
   onTabChange: (tab: DashboardTab) => void;
   onManualRefresh: () => void;
   totalAlerts: number;
+  judgeDemoEnabled: boolean;
+  onToggleJudgeDemo: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -23,6 +25,8 @@ export const Header: React.FC<HeaderProps> = ({
   onTabChange,
   onManualRefresh,
   totalAlerts,
+  judgeDemoEnabled,
+  onToggleJudgeDemo,
 }) => {
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
 
@@ -66,11 +70,12 @@ export const Header: React.FC<HeaderProps> = ({
 
   const StatusIcon = statusConfig.Icon;
 
-  const tabs: { id: DashboardTab; label: string; badge?: number }[] = [
+  const tabs: { id: DashboardTab; label: string; badge?: number; highlight?: boolean }[] = [
     { id: 'operations', label: 'Command Map' },
     { id: 'analytics', label: 'Analytics' },
     { id: 'history', label: 'Alert History', badge: totalAlerts },
     { id: 'status', label: 'System Status' },
+    { id: 'judge', label: 'Judge Mode', highlight: true },
   ];
 
   return (
@@ -139,13 +144,19 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 key={tab.id}
                 type="button"
+                data-testid={`nav-tab-${tab.id}`}
                 onClick={() => onTabChange(tab.id)}
                 className={`px-3.5 py-1.5 rounded-md text-xs font-medium transition-colors flex items-center gap-2 whitespace-nowrap cursor-pointer ${
                   isActive
-                    ? 'bg-[#38BDF8]/15 text-[#38BDF8] border border-[#38BDF8]/40'
-                    : 'text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-[#17243A]'
+                    ? tab.highlight
+                      ? 'bg-[#F59E0B]/20 text-[#F59E0B] border border-[#F59E0B]/50'
+                      : 'bg-[#38BDF8]/15 text-[#38BDF8] border border-[#38BDF8]/40'
+                    : tab.highlight
+                      ? 'text-[#F59E0B] hover:bg-[#F59E0B]/10 border border-[#F59E0B]/30'
+                      : 'text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-[#17243A]'
                 }`}
               >
+                {tab.highlight && <Presentation className="w-3.5 h-3.5" />}
                 <span>{tab.label}</span>
                 {typeof tab.badge === 'number' && (
                   <span className="px-1.5 py-0.2 rounded bg-slate-800 text-[#F8FAFC] text-[10px]">
@@ -155,6 +166,23 @@ export const Header: React.FC<HeaderProps> = ({
               </button>
             );
           })}
+
+          {activeTab !== 'judge' && (
+            <button
+              type="button"
+              data-testid="toggle-judge-map-demo"
+              onClick={onToggleJudgeDemo}
+              className={`ml-auto px-3 py-1.5 rounded-md text-xs font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer border ${
+                judgeDemoEnabled
+                  ? 'bg-[#F59E0B] text-[#071018] border-[#F59E0B]'
+                  : 'bg-[#17243A] text-[#F59E0B] border-[#F59E0B]/40 hover:bg-[#F59E0B]/10'
+              }`}
+              title="Toggle simulated SOS alerts on the Map, Feed, Analytics, and History without writing to the database"
+            >
+              <FlaskConical className="w-3.5 h-3.5" />
+              <span>{judgeDemoEnabled ? 'Judge Map Demo: ON' : 'Judge Map Demo: OFF'}</span>
+            </button>
+          )}
         </nav>
       </div>
     </header>

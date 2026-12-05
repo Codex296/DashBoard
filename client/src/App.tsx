@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { WifiOff } from 'lucide-react';
+import { WifiOff, FlaskConical } from 'lucide-react';
 import { Header, DashboardTab } from './components/Header';
 import { SummaryStats } from './components/SummaryStats';
 import { SystemStatusPanel } from './components/SystemStatusPanel';
@@ -8,6 +8,8 @@ import { AlertDetailPanel } from './features/alerts/AlertDetailPanel';
 import { AlertHistory } from './features/alerts/AlertHistory';
 import { AnalyticsPanel } from './features/analytics/AnalyticsPanel';
 import { SosMap } from './features/map/SosMap';
+import { JudgeModePage } from './features/judge/JudgeModePage';
+import { createJudgeDemoAlerts } from './features/judge/demoAlerts';
 import { useSosDashboard } from './hooks/useSosDashboard';
 import { computeSummaryStats } from './utils/formatters';
 import { SosAlert } from './types/alert';
@@ -24,15 +26,19 @@ export function App() {
   } = useSosDashboard();
 
   const [activeTab, setActiveTab] = useState<DashboardTab>('operations');
+  const [presentationMode, setPresentationMode] = useState<boolean>(false);
+  const [judgeDemoEnabled, setJudgeDemoEnabled] = useState<boolean>(false);
+  const [demoAlerts] = useState<SosAlert[]>(() => createJudgeDemoAlerts());
   const [selectedPacketId, setSelectedPacketId] = useState<string | null>(null);
   const [focusRequestTick, setFocusRequestTick] = useState<number>(0);
 
-  const summary = useMemo(() => computeSummaryStats(alerts), [alerts]);
+  const displayedAlerts = judgeDemoEnabled ? demoAlerts : alerts;
+  const summary = useMemo(() => computeSummaryStats(displayedAlerts), [displayedAlerts]);
 
   const selectedAlert = useMemo(() => {
     if (!selectedPacketId) return null;
-    return alerts.find((a) => a.packetId === selectedPacketId) ?? null;
-  }, [alerts, selectedPacketId]);
+    return displayedAlerts.find((a) => a.packetId === selectedPacketId) ?? null;
+  }, [displayedAlerts, selectedPacketId]);
 
   const handleSelectAlert = (alert: SosAlert) => {
     setSelectedPacketId(alert.packetId);
@@ -49,12 +55,45 @@ export function App() {
         lastRefreshMs={lastRefreshMs}
         isPolling={isPolling}
         activeTab={activeTab}
-        onTabChange={setActiveTab}
+        onTabChange={(tab) => {
+          setActiveTab(tab);
+          if (tab !== 'judge') setPresentationMode(false);
+        }}
         onManualRefresh={refreshNow}
-        totalAlerts={alerts.length}
+        totalAlerts={displayedAlerts.length}
+        judgeDemoEnabled={judgeDemoEnabled}
+        onToggleJudgeDemo={() => {
+          setJudgeDemoEnabled((prev) => !prev);
+          setSelectedPacketId(null);
+        }}
       />
 
       <main className="flex-1 max-w-[1600px] w-full mx-auto px-4 lg:px-6 py-4 space-y-4">
+        {judgeDemoEnabled && activeTab !== 'judge' && (
+          <div
+            data-testid="judge-demo-banner"
+            className="bg-[#F59E0B]/15 border border-[#F59E0B]/40 rounded-lg px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs text-[#F59E0B]"
+          >
+            <div className="flex items-center gap-2">
+              <FlaskConical className="w-4 h-4 shrink-0" />
+              <span>
+                <strong>SIMULATED JUDGE DATA ACTIVE:</strong> Displaying 5 local demo SOS alerts
+                (explicit GPS, null accuracy, LOC fallback, direct 0-hop, and no-GPS) on the Map,
+                Feed, Analytics, and History. Real SQLite database is untouched.
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setJudgeDemoEnabled(false);
+                setSelectedPacketId(null);
+              }}
+              className="px-2.5 py-1 rounded bg-[#F59E0B] text-[#071018] font-semibold cursor-pointer"
+            >
+              Exit Demo Data (Show Live Data)
+            </button>
+          </div>
+        )}
         {backendStatus === 'disconnected' && (
           <div
             role="alert"
@@ -71,14 +110,14 @@ export function App() {
           </div>
         )}
 
-        <SummaryStats summary={summary} />
+        {activeTab !== 'judge' && <SummaryStats summary={summary} />}
 
         {activeTab === 'operations' && (
           <div className="space-y-4">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
               <div className="lg:col-span-8 min-h-[460px] lg:h-[580px]">
                 <SosMap
-                  alerts={alerts}
+                  alerts={displayedAlerts}
                   selectedPacketId={selectedPacketId}
                   focusRequestTick={focusRequestTick}
                   onSelectAlert={handleSelectAlert}
@@ -86,7 +125,7 @@ export function App() {
               </div>
               <div className="lg:col-span-4 min-h-[380px] lg:h-[580px]">
                 <LiveAlertFeed
-                  alerts={alerts}
+                  alerts={displayedAlerts}
                   selectedPacketId={selectedPacketId}
                   onSelectAlert={handleSelectAlert}
                 />
@@ -100,11 +139,11 @@ export function App() {
           </div>
         )}
 
-        {activeTab === 'analytics' && <AnalyticsPanel alerts={alerts} />}
+        {activeTab === 'analytics' && <AnalyticsPanel alerts={displayedAlerts} />}
 
         {activeTab === 'history' && (
           <AlertHistory
-            alerts={alerts}
+            alerts={displayedAlerts}
             selectedPacketId={selectedPacketId}
             onSelectAlert={handleSelectAlert}
           />
@@ -118,6 +157,14 @@ export function App() {
             lastRefreshMs={lastRefreshMs}
             totalAlerts={alerts.length}
             errorMessage={errorMessage}
+          />
+        )}
+
+        {activeTab === 'judge' && (
+          <JudgeModePage
+            alerts={alerts}
+            presentationMode={presentationMode}
+            onTogglePresentationMode={() => setPresentationMode((v) => !v)}
           />
         )}
       </main>

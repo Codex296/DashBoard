@@ -66,14 +66,13 @@ export function useSosDashboard(): UseSosDashboardResult {
 
   useEffect(() => {
     isMountedRef.current = true;
+    setIsPolling(true);
     const controller = new AbortController();
 
     void pollOnce(controller.signal);
 
     const intervalId = window.setInterval(() => {
-      if (isPolling) {
-        void pollOnce(controller.signal);
-      }
+      void pollOnce(controller.signal);
     }, POLL_INTERVAL_MS);
 
     return () => {
@@ -82,7 +81,7 @@ export function useSosDashboard(): UseSosDashboardResult {
       controller.abort();
       window.clearInterval(intervalId);
     };
-  }, [pollOnce, isPolling]);
+  }, [pollOnce]);
 
   const refreshNow = useCallback(async () => {
     await pollOnce();
