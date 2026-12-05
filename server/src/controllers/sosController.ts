@@ -56,6 +56,64 @@ export function createSosController(db: Database.Database, sosService: SosServic
       }
     },
 
+    deleteSosById: (req: Request, res: Response, next: NextFunction) => {
+      try {
+        if (!checkDatabaseHealth(db)) {
+          res.status(503).json({
+            ok: false,
+            error: 'Database unavailable',
+          });
+          return;
+        }
+
+        const packetId = typeof req.params.packetId === 'string' ? req.params.packetId.trim() : '';
+        if (!packetId) {
+          res.status(400).json({
+            ok: false,
+            error: 'Invalid request',
+            details: [{ path: 'packetId', message: 'packetId is required' }],
+          });
+          return;
+        }
+
+        const deleted = sosService.deleteAlert(packetId);
+        if (!deleted) {
+          res.status(404).json({
+            ok: false,
+            error: 'Alert not found',
+          });
+          return;
+        }
+
+        res.status(200).json({
+          ok: true,
+          packetId,
+        });
+      } catch (err) {
+        next(err);
+      }
+    },
+
+    clearAllSos: (_req: Request, res: Response, next: NextFunction) => {
+      try {
+        if (!checkDatabaseHealth(db)) {
+          res.status(503).json({
+            ok: false,
+            error: 'Database unavailable',
+          });
+          return;
+        }
+
+        const clearedCount = sosService.clearAllAlerts();
+        res.status(200).json({
+          ok: true,
+          clearedCount,
+        });
+      } catch (err) {
+        next(err);
+      }
+    },
+
     getHealth: (_req: Request, res: Response) => {
       const dbHealthy = checkDatabaseHealth(db);
       if (!dbHealthy) {

@@ -375,4 +375,29 @@ describe('HopLink Backend API', () => {
     );
     expect(notFoundRes.body).toEqual({ ok: false, error: 'Not found' });
   });
+
+  it('deletes a single alert by packetId and clears the full queue via DELETE /api/sos', async () => {
+    const app = createApp({ db, serveStatic: false });
+
+    await request(app).post('/api/sos').send(makeValidPayload({ packetId: 'del-1' }));
+    await request(app).post('/api/sos').send(makeValidPayload({ packetId: 'del-2' }));
+
+    const delOne = await request(app).delete('/api/sos/del-1');
+    expect(delOne.status).toBe(200);
+    expect(delOne.body).toEqual({ ok: true, packetId: 'del-1' });
+
+    const delMissing = await request(app).delete('/api/sos/non-existent');
+    expect(delMissing.status).toBe(404);
+
+    const afterOne = await request(app).get('/api/sos');
+    expect(afterOne.body.alerts).toHaveLength(1);
+    expect(afterOne.body.alerts[0].packetId).toBe('del-2');
+
+    const clearAll = await request(app).delete('/api/sos');
+    expect(clearAll.status).toBe(200);
+    expect(clearAll.body).toEqual({ ok: true, clearedCount: 1 });
+
+    const afterClear = await request(app).get('/api/sos');
+    expect(afterClear.body.alerts).toHaveLength(0);
+  });
 });

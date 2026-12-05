@@ -23,12 +23,14 @@ export function App() {
     errorMessage,
     isPolling,
     refreshNow,
+    dismissAlert,
+    clearQueue,
   } = useSosDashboard();
 
   const [activeTab, setActiveTab] = useState<DashboardTab>('operations');
   const [presentationMode, setPresentationMode] = useState<boolean>(false);
   const [judgeDemoEnabled, setJudgeDemoEnabled] = useState<boolean>(false);
-  const [demoAlerts] = useState<SosAlert[]>(() => createJudgeDemoAlerts());
+  const [demoAlerts, setDemoAlerts] = useState<SosAlert[]>(() => createJudgeDemoAlerts());
   const [selectedPacketId, setSelectedPacketId] = useState<string | null>(null);
   const [focusRequestTick, setFocusRequestTick] = useState<number>(0);
 
@@ -46,6 +48,26 @@ export function App() {
     if (activeTab !== 'operations') {
       setActiveTab('operations');
     }
+  };
+
+  const handleDismissAlert = async (packetId: string) => {
+    if (judgeDemoEnabled) {
+      setDemoAlerts((prev) => prev.filter((a) => a.packetId !== packetId));
+    } else {
+      await dismissAlert(packetId);
+    }
+    if (selectedPacketId === packetId) {
+      setSelectedPacketId(null);
+    }
+  };
+
+  const handleClearQueue = async () => {
+    if (judgeDemoEnabled) {
+      setDemoAlerts([]);
+    } else {
+      await clearQueue();
+    }
+    setSelectedPacketId(null);
   };
 
   return (
@@ -128,6 +150,8 @@ export function App() {
                   alerts={displayedAlerts}
                   selectedPacketId={selectedPacketId}
                   onSelectAlert={handleSelectAlert}
+                  onDismissAlert={handleDismissAlert}
+                  onClearQueue={handleClearQueue}
                 />
               </div>
             </div>
@@ -135,6 +159,7 @@ export function App() {
             <AlertDetailPanel
               alert={selectedAlert}
               onClose={() => setSelectedPacketId(null)}
+              onDismiss={handleDismissAlert}
             />
           </div>
         )}

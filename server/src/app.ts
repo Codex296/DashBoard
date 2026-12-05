@@ -31,7 +31,7 @@ export function createApp(options: AppOptions): Express {
   app.use(
     cors({
       origin,
-      methods: ['GET', 'POST', 'OPTIONS'],
+      methods: ['GET', 'POST', 'DELETE', 'OPTIONS'],
       allowedHeaders: ['Content-Type'],
     })
   );

@@ -1,5 +1,5 @@
-import React from 'react';
-import { MapPin, MapPinOff, Radio, ArrowRight, Clock } from 'lucide-react';
+import React, { useState } from 'react';
+import { MapPin, MapPinOff, Radio, ArrowRight, Clock, Trash2 } from 'lucide-react';
 import { SosAlert } from '../../types/alert';
 import { formatTimestamp, getEffectiveCoordinates } from '../../utils/formatters';
 
@@ -7,16 +7,22 @@ interface LiveAlertFeedProps {
   alerts: SosAlert[];
   selectedPacketId: string | null;
   onSelectAlert: (alert: SosAlert) => void;
+  onDismissAlert?: (packetId: string) => void;
+  onClearQueue?: () => void;
 }
 
 export const LiveAlertFeed: React.FC<LiveAlertFeedProps> = ({
   alerts,
   selectedPacketId,
   onSelectAlert,
+  onDismissAlert,
+  onClearQueue,
 }) => {
+  const [confirmClearAll, setConfirmClearAll] = useState(false);
+
   return (
     <div className="bg-[#111C2E] border border-slate-800 rounded-lg flex flex-col h-full overflow-hidden">
-      <div className="px-4 py-3 border-b border-slate-800 flex items-center justify-between">
+      <div className="px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-2">
         <div>
           <h2 className="text-sm font-semibold text-[#F8FAFC] flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-[#EF4444]" />
@@ -26,9 +32,47 @@ export const LiveAlertFeed: React.FC<LiveAlertFeedProps> = ({
             Emergency-addressed packets via mesh gateways
           </p>
         </div>
-        <span className="text-xs font-mono px-2 py-0.5 rounded bg-[#17243A] text-[#94A3B8] border border-slate-700/70">
-          {alerts.length}
-        </span>
+
+        <div className="flex items-center gap-2">
+          {onClearQueue && alerts.length > 0 && (
+            confirmClearAll ? (
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  data-testid="confirm-clear-queue-btn"
+                  onClick={() => {
+                    setConfirmClearAll(false);
+                    onClearQueue();
+                  }}
+                  className="text-[11px] font-semibold px-2 py-1 rounded bg-[#EF4444] hover:bg-red-600 text-white cursor-pointer"
+                >
+                  Confirm Clear
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setConfirmClearAll(false)}
+                  className="text-[11px] px-2 py-1 rounded bg-slate-800 text-[#94A3B8] hover:text-[#F8FAFC] cursor-pointer"
+                >
+                  Cancel
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                data-testid="clear-queue-btn"
+                onClick={() => setConfirmClearAll(true)}
+                className="inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded bg-[#17243A] hover:bg-[#EF4444]/15 hover:text-[#EF4444] hover:border-[#EF4444]/40 text-[#94A3B8] border border-slate-700/70 transition-colors cursor-pointer"
+                title="Clear all addressed SOS alerts from the queue"
+              >
+                <Trash2 className="w-3 h-3" />
+                Clear Queue
+              </button>
+            )
+          )}
+          <span className="text-xs font-mono px-2 py-0.5 rounded bg-[#17243A] text-[#94A3B8] border border-slate-700/70">
+            {alerts.length}
+          </span>
+        </div>
       </div>
 
       {alerts.length === 0 ? (
@@ -48,10 +92,17 @@ export const LiveAlertFeed: React.FC<LiveAlertFeedProps> = ({
             const receivedTime = alert.receivedAtMs ?? alert.uploadedAtMs;
 
             return (
-              <button
+              <div
                 key={alert.packetId}
-                type="button"
+                role="button"
+                tabIndex={0}
                 onClick={() => onSelectAlert(alert)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    onSelectAlert(alert);
+                  }
+                }}
                 data-testid={`feed-item-${alert.packetId}`}
                 className={`w-full text-left p-3.5 transition-colors border-l-4 cursor-pointer ${
                   isSelected
@@ -71,24 +122,42 @@ export const LiveAlertFeed: React.FC<LiveAlertFeedProps> = ({
                     </div>
                   </div>
 
-                  {coords ? (
-                    <span
-                      className="shrink-0 inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded bg-[#22C55E]/15 text-[#22C55E] border border-[#22C55E]/30"
-                      title={
-                        coords.source === 'loc_text'
-                          ? 'Coordinates parsed from LOC text'
-                          : 'Explicit GPS coordinates'
-                      }
-                    >
-                      <MapPin className="w-3 h-3" />
-                      {coords.source === 'loc_text' ? 'LOC' : 'GPS'}
-                    </span>
-                  ) : (
-                    <span className="shrink-0 inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded bg-slate-800 text-[#94A3B8] border border-slate-700">
-                      <MapPinOff className="w-3 h-3" />
-                      No GPS
-                    </span>
-                  )}
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    {coords ? (
+                      <span
+                        className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded bg-[#22C55E]/15 text-[#22C55E] border border-[#22C55E]/30"
+                        title={
+                          coords.source === 'loc_text'
+                            ? 'Coordinates parsed from LOC text'
+                            : 'Explicit GPS coordinates'
+                        }
+                      >
+                        <MapPin className="w-3 h-3" />
+                        {coords.source === 'loc_text' ? 'LOC' : 'GPS'}
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded bg-slate-800 text-[#94A3B8] border border-slate-700">
+                        <MapPinOff className="w-3 h-3" />
+                        No GPS
+                      </span>
+                    )}
+
+                    {onDismissAlert && (
+                      <button
+                        type="button"
+                        data-testid={`dismiss-alert-${alert.packetId}`}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onDismissAlert(alert.packetId);
+                        }}
+                        className="p-1 rounded text-[#94A3B8] hover:text-[#EF4444] hover:bg-[#EF4444]/10 cursor-pointer"
+                        title="Clear addressed alert"
+                        aria-label={`Clear alert from ${alert.senderName}`}
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    )}
+                  </div>
                 </div>
 
                 <p className="text-xs text-slate-200 mt-1.5 line-clamp-2">{alert.message}</p>
@@ -111,7 +180,7 @@ export const LiveAlertFeed: React.FC<LiveAlertFeedProps> = ({
                     Received: {formatTimestamp(receivedTime)}
                   </span>
                 </div>
-              </button>
+              </div>
             );
           })}
         </div>

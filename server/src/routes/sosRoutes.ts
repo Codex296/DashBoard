@@ -10,6 +10,8 @@ export function createApiRouter(db: Database.Database): Router {
 
   router.post('/sos', controller.postSos);
   router.get('/sos', controller.getSosList);
+  router.delete('/sos/:packetId', controller.deleteSosById);
+  router.delete('/sos', controller.clearAllSos);
   router.get('/health', controller.getHealth);
 
   return router;

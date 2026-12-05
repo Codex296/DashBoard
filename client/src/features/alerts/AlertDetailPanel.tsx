@@ -1,14 +1,19 @@
 import React from 'react';
-import { MapPin, MapPinOff, GitCommitHorizontal, Radio, ShieldAlert, X } from 'lucide-react';
+import { MapPin, MapPinOff, GitCommitHorizontal, Radio, ShieldAlert, X, Trash2 } from 'lucide-react';
 import { SosAlert } from '../../types/alert';
 import { formatTimestamp, getEffectiveCoordinates } from '../../utils/formatters';
 
 interface AlertDetailPanelProps {
   alert: SosAlert | null;
   onClose?: () => void;
+  onDismiss?: (packetId: string) => void;
 }
 
-export const AlertDetailPanel: React.FC<AlertDetailPanelProps> = ({ alert, onClose }) => {
+export const AlertDetailPanel: React.FC<AlertDetailPanelProps> = ({
+  alert,
+  onClose,
+  onDismiss,
+}) => {
   if (!alert) {
     return (
       <div className="bg-[#111C2E] border border-slate-800 rounded-lg p-5 flex flex-col items-center justify-center text-center min-h-[260px]">
@@ -36,16 +41,28 @@ export const AlertDetailPanel: React.FC<AlertDetailPanelProps> = ({ alert, onClo
             Alert Detail — {alert.senderName}
           </h3>
         </div>
-        {onClose && (
-          <button
-            type="button"
-            onClick={onClose}
-            className="text-[#94A3B8] hover:text-[#F8FAFC] p-1 rounded cursor-pointer"
-            aria-label="Close detail panel"
-          >
-            <X className="w-4 h-4" />
-          </button>
-        )}
+        <div className="flex items-center gap-2">
+          {onDismiss && (
+            <button
+              type="button"
+              onClick={() => onDismiss(alert.packetId)}
+              className="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded bg-[#EF4444]/15 hover:bg-[#EF4444]/25 text-[#EF4444] border border-[#EF4444]/40 cursor-pointer"
+            >
+              <Trash2 className="w-3.5 h-3.5" />
+              Clear Alert
+            </button>
+          )}
+          {onClose && (
+            <button
+              type="button"
+              onClick={onClose}
+              className="text-[#94A3B8] hover:text-[#F8FAFC] p-1 rounded cursor-pointer"
+              aria-label="Close detail panel"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          )}
+        </div>
       </div>
 
       <div className="p-4 space-y-4 text-xs">

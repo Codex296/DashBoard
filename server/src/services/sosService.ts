@@ -45,6 +45,8 @@ interface SosAlertRow {
 export class SosService {
   private readonly insertStmt: Database.Statement;
   private readonly selectAllStmt: Database.Statement;
+  private readonly deleteByIdStmt: Database.Statement;
+  private readonly deleteAllStmt: Database.Statement;
 
   constructor(private readonly db: Database.Database) {
     this.insertStmt = this.db.prepare(`
@@ -109,6 +111,14 @@ export class SosService {
       FROM sos_alerts
       ORDER BY received_at_ms DESC, created_at_ms DESC, rowid DESC
     `);
+
+    this.deleteByIdStmt = this.db.prepare(`
+      DELETE FROM sos_alerts WHERE packet_id = ?
+    `);
+
+    this.deleteAllStmt = this.db.prepare(`
+      DELETE FROM sos_alerts
+    `);
   }
 
   ingestPacket(packet: SosPacketInput): { packetId: string; inserted: boolean } {
@@ -162,6 +172,16 @@ export class SosService {
       locationSource: row.location_source ?? null,
       receivedAtMs: row.received_at_ms,
     }));
+  }
+
+  deleteAlert(packetId: string): boolean {
+    const result = this.deleteByIdStmt.run(packetId);
+    return result.changes > 0;
+  }
+
+  clearAllAlerts(): number {
+    const result = this.deleteAllStmt.run();
+    return result.changes;
   }
 }
 

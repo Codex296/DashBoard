@@ -278,4 +278,52 @@ describe('HopLink Frontend Dashboard', () => {
       expect(screen.getByTestId('backend-status-badge')).toHaveTextContent('Backend Disconnected');
     });
   });
+
+  it('dismisses an individual alert and clears the queue via DELETE endpoints', async () => {
+    const alerts: SosAlert[] = [
+      makeAlert({ packetId: 'clr-1', senderName: 'Alpha' }),
+      makeAlert({ packetId: 'clr-2', senderName: 'Bravo' }),
+    ];
+
+    const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
+      if (init?.method === 'DELETE') {
+        return new Response(JSON.stringify({ ok: true, clearedCount: 1 }), { status: 200 });
+      }
+      if (url === '/api/health') {
+        return new Response(
+          JSON.stringify({ ok: true, status: 'healthy', database: 'connected' }),
+          { status: 200 }
+        );
+      }
+      return new Response(JSON.stringify({ alerts }), { status: 200 });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+
+    render(<App />);
+
+    await waitFor(() => {
+      expect(screen.getByTestId('feed-item-clr-1')).toBeInTheDocument();
+    });
+
+    // Dismiss single alert
+    fireEvent.click(screen.getByTestId('dismiss-alert-clr-1'));
+    await waitFor(() => {
+      expect(screen.queryByTestId('feed-item-clr-1')).not.toBeInTheDocument();
+    });
+    expect(fetchMock).toHaveBeenCalledWith(
+      '/api/sos/clr-1',
+      expect.objectContaining({ method: 'DELETE' })
+    );
+
+    // Clear entire queue with confirmation
+    fireEvent.click(screen.getByTestId('clear-queue-btn'));
+    fireEvent.click(screen.getByTestId('confirm-clear-queue-btn'));
+    await waitFor(() => {
+      expect(screen.queryByTestId('feed-item-clr-2')).not.toBeInTheDocument();
+    });
+    expect(fetchMock).toHaveBeenCalledWith(
+      '/api/sos',
+      expect.objectContaining({ method: 'DELETE' })
+    );
+  });
 });

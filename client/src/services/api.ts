@@ -69,3 +69,28 @@ export async function fetchHealth(signal?: AbortSignal): Promise<HealthResponse>
 
   return data;
 }
+
+export async function deleteAlertById(packetId: string): Promise<void> {
+  const response = await fetch(buildApiUrl(`/api/sos/${encodeURIComponent(packetId)}`), {
+    method: 'DELETE',
+    headers: { Accept: 'application/json' },
+  });
+
+  if (!response.ok && response.status !== 404) {
+    throw new Error(`Failed to clear alert (HTTP ${response.status})`);
+  }
+}
+
+export async function clearAllAlerts(): Promise<{ clearedCount: number }> {
+  const response = await fetch(buildApiUrl('/api/sos'), {
+    method: 'DELETE',
+    headers: { Accept: 'application/json' },
+  });
+
+  if (!response.ok) {
+    throw new Error(`Failed to clear alert queue (HTTP ${response.status})`);
+  }
+
+  const data = await parseJsonResponse<{ ok: boolean; clearedCount?: number }>(response);
+  return { clearedCount: data.clearedCount ?? 0 };
+}

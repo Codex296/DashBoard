@@ -1,6 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { BackendConnectionStatus, SosAlert } from '../types/alert';
-import { fetchAlerts, fetchHealth } from '../services/api';
+import {
+  clearAllAlerts,
+  deleteAlertById,
+  fetchAlerts,
+  fetchHealth,
+} from '../services/api';
 
 const POLL_INTERVAL_MS = 2000;
 
@@ -24,6 +29,8 @@ export interface UseSosDashboardResult {
   errorMessage: string | null;
   isPolling: boolean;
   refreshNow: () => Promise<void>;
+  dismissAlert: (packetId: string) => Promise<void>;
+  clearQueue: () => Promise<void>;
 }
 
 export function useSosDashboard(): UseSosDashboardResult {
@@ -87,6 +94,20 @@ export function useSosDashboard(): UseSosDashboardResult {
     await pollOnce();
   }, [pollOnce]);
 
+  const dismissAlert = useCallback(async (packetId: string) => {
+    await deleteAlertById(packetId);
+    if (isMountedRef.current) {
+      setAlerts((prev) => prev.filter((a) => a.packetId !== packetId));
+    }
+  }, []);
+
+  const clearQueue = useCallback(async () => {
+    await clearAllAlerts();
+    if (isMountedRef.current) {
+      setAlerts([]);
+    }
+  }, []);
+
   return {
     alerts,
     backendStatus,
@@ -95,5 +116,7 @@ export function useSosDashboard(): UseSosDashboardResult {
     errorMessage,
     isPolling,
     refreshNow,
+    dismissAlert,
+    clearQueue,
   };
 }
