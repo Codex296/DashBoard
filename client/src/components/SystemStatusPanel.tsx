@@ -64,18 +64,18 @@ export const SystemStatusPanel: React.FC<SystemStatusPanelProps> = ({
   ];
 
   return (
-    <div className="bg-[#111C2E] border border-slate-800 rounded-lg p-5 space-y-4">
-      <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+    <div className="bg-[#202020] border border-[#383838] rounded-lg p-5 space-y-4">
+      <div className="flex items-center justify-between border-b border-[#383838] pb-3">
         <div>
-          <h2 className="text-base font-semibold text-[#F8FAFC]">System Status</h2>
-          <p className="text-xs text-[#94A3B8]">
+          <h2 className="text-base font-semibold text-[#F0EDE8]">System Status</h2>
+          <p className="text-xs text-[#A3A3A3]">
             Backend service, SQLite persistence, and polling diagnostics
           </p>
         </div>
       </div>
 
       {errorMessage && (
-        <div className="bg-[#EF4444]/10 border border-[#EF4444]/40 text-[#EF4444] rounded-md px-3 py-2 text-xs">
+        <div className="bg-[#E5484D]/10 border border-[#E5484D]/40 text-[#E5484D] rounded-md px-3 py-2 text-xs">
           Last polling error: {errorMessage}
         </div>
       )}
@@ -86,28 +86,28 @@ export const SystemStatusPanel: React.FC<SystemStatusPanelProps> = ({
           return (
             <div
               key={item.label}
-              className="bg-[#17243A] border border-slate-700/60 rounded-lg p-4 flex items-start gap-3"
+              className="bg-[#343434] border border-[#383838] rounded-lg p-4 flex items-start gap-3"
             >
               <div
                 className={`p-2 rounded-md ${
-                  item.ok ? 'bg-[#22C55E]/15 text-[#22C55E]' : 'bg-[#EF4444]/15 text-[#EF4444]'
+                  item.ok ? 'bg-[#22C55E]/15 text-[#22C55E]' : 'bg-[#E5484D]/15 text-[#E5484D]'
                 }`}
               >
                 <Icon className="w-4 h-4" />
               </div>
               <div>
-                <p className="text-xs text-[#94A3B8]">{item.label}</p>
-                <p className="text-sm font-semibold text-[#F8FAFC] mt-0.5">{item.value}</p>
+                <p className="text-xs text-[#A3A3A3]">{item.label}</p>
+                <p className="text-sm font-semibold text-[#F0EDE8] mt-0.5">{item.value}</p>
               </div>
             </div>
           );
         })}
       </div>
 
-      <div className="bg-[#17243A]/70 border border-slate-700/60 rounded-lg p-3.5 flex items-start gap-2.5 text-xs text-[#94A3B8]">
-        <Info className="w-4 h-4 text-[#38BDF8] shrink-0 mt-0.5" />
+      <div className="bg-[#343434]/70 border border-[#383838] rounded-lg p-3.5 flex items-start gap-2.5 text-xs text-[#A3A3A3]">
+        <Info className="w-4 h-4 text-[#F97316] shrink-0 mt-0.5" />
         <p>
-          <strong className="text-[#F8FAFC]">Network Scope Notice:</strong> Backend connectivity
+          <strong className="text-[#F0EDE8]">Network Scope Notice:</strong> Backend connectivity
           only reflects the dispatch server and SQLite database. This website cannot directly
           observe the offline Android mesh network or guarantee message delivery.
         </p>

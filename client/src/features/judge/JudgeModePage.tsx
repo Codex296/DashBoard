@@ -268,20 +268,20 @@ export const JudgeModePage: React.FC<JudgeModePageProps> = ({
       data-testid="judge-mode-page"
       className={
         presentationMode
-          ? 'fixed inset-0 z-50 bg-[#0B1220] overflow-y-auto p-4 lg:p-6 space-y-4'
+          ? 'fixed inset-0 z-50 bg-[#121212] overflow-y-auto p-4 lg:p-6 space-y-4'
           : 'space-y-4'
       }
     >
       {/* Top Banner & Mode Selector */}
-      <div className="bg-[#111C2E] border border-slate-800 rounded-lg p-4 flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-[#202020] border border-[#383838] rounded-lg p-4 flex flex-wrap items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2.5">
-            <Presentation className="w-5 h-5 text-[#38BDF8]" />
-            <h2 className="text-base font-bold text-[#F8FAFC]">
+            <Presentation className="w-5 h-5 text-[#F97316]" />
+            <h2 className="text-base font-bold text-[#F0EDE8]">
               Judge Mode — Multi-Hop SOS Network Demonstration
             </h2>
           </div>
-          <p className="text-xs text-[#94A3B8] mt-1">
+          <p className="text-xs text-[#A3A3A3] mt-1">
             Interactive visualization of how offline HopLink devices relay SOS packets to an
             internet-connected gateway, or replay recorded routes from actual received alerts.
           </p>
@@ -289,15 +289,15 @@ export const JudgeModePage: React.FC<JudgeModePageProps> = ({
 
         <div className="flex flex-wrap items-center gap-2">
           {/* Sub-mode switcher */}
-          <div className="flex items-center rounded-md overflow-hidden border border-slate-700">
+          <div className="flex items-center rounded-md overflow-hidden border border-[#383838]">
             <button
               type="button"
               onClick={() => setSubMode('mock')}
               data-testid="mode-btn-mock"
               className={`px-3 py-1.5 text-xs font-semibold cursor-pointer ${
                 subMode === 'mock'
-                  ? 'bg-[#F59E0B] text-[#071018]'
-                  : 'bg-[#17243A] text-[#94A3B8] hover:text-[#F8FAFC]'
+                  ? 'bg-[#EAB308] text-[#121212]'
+                  : 'bg-[#343434] text-[#A3A3A3] hover:text-[#F0EDE8]'
               }`}
             >
               MOCK NETWORK DEMO
@@ -308,8 +308,8 @@ export const JudgeModePage: React.FC<JudgeModePageProps> = ({
               data-testid="mode-btn-replay"
               className={`px-3 py-1.5 text-xs font-semibold cursor-pointer ${
                 subMode === 'replay'
-                  ? 'bg-[#38BDF8] text-[#071018]'
-                  : 'bg-[#17243A] text-[#94A3B8] hover:text-[#F8FAFC]'
+                  ? 'bg-[#F97316] text-[#121212]'
+                  : 'bg-[#343434] text-[#A3A3A3] hover:text-[#F0EDE8]'
               }`}
             >
               REAL SOS ROUTE REPLAY
@@ -319,16 +319,16 @@ export const JudgeModePage: React.FC<JudgeModePageProps> = ({
           <button
             type="button"
             onClick={onTogglePresentationMode}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#17243A] hover:bg-slate-700 border border-slate-700 text-xs text-[#F8FAFC] cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#343434] hover:bg-[#383838] border border-[#383838] text-xs text-[#F0EDE8] cursor-pointer"
           >
             {presentationMode ? (
               <>
-                <Minimize2 className="w-3.5 h-3.5 text-[#38BDF8]" />
+                <Minimize2 className="w-3.5 h-3.5 text-[#F97316]" />
                 Exit Presentation
               </>
             ) : (
               <>
-                <Maximize2 className="w-3.5 h-3.5 text-[#38BDF8]" />
+                <Maximize2 className="w-3.5 h-3.5 text-[#F97316]" />
                 Presentation Mode
               </>
             )}
@@ -355,21 +355,21 @@ export const JudgeModePage: React.FC<JudgeModePageProps> = ({
 
       {/* Recorded Route Unavailable Notice */}
       {subMode === 'replay' && selectedRealAlert && replayModel && !replayModel.hasRecordedRoute ? (
-        <div className="bg-[#111C2E] border border-[#F59E0B]/40 rounded-lg p-8 text-center space-y-2">
-          <AlertCircle className="w-8 h-8 text-[#F59E0B] mx-auto" />
-          <h3 className="text-sm font-semibold text-[#F8FAFC]">Recorded route unavailable</h3>
-          <p className="text-xs text-[#94A3B8] max-w-md mx-auto">
-            Packet <span className="font-mono text-[#F8FAFC]">{selectedRealAlert.packetId}</span>{' '}
-            has an empty <code className="text-[#38BDF8]">hopPath</code>. No intermediate nodes
+        <div className="bg-[#202020] border border-[#EAB308]/40 rounded-lg p-8 text-center space-y-2">
+          <AlertCircle className="w-8 h-8 text-[#EAB308] mx-auto" />
+          <h3 className="text-sm font-semibold text-[#F0EDE8]">Recorded route unavailable</h3>
+          <p className="text-xs text-[#A3A3A3] max-w-md mx-auto">
+            Packet <span className="font-mono text-[#F0EDE8]">{selectedRealAlert.packetId}</span>{' '}
+            has an empty <code className="text-[#F97316]">hopPath</code>. No intermediate nodes
             are fabricated.
           </p>
         </div>
       ) : subMode === 'replay' && !selectedRealAlert ? (
-        <div className="bg-[#111C2E] border border-slate-800 rounded-lg p-8 text-center space-y-2">
-          <Radio className="w-8 h-8 text-slate-600 mx-auto" />
-          <h3 className="text-sm font-semibold text-[#F8FAFC]">No Real SOS Alert Selected</h3>
-          <p className="text-xs text-[#94A3B8]">
-            Once a gateway uploads an SOS packet to <code className="text-[#38BDF8]">POST /api/sos</code>, select it above to replay its recorded route.
+        <div className="bg-[#202020] border border-[#383838] rounded-lg p-8 text-center space-y-2">
+          <Radio className="w-8 h-8 text-[#A3A3A3]/50 mx-auto" />
+          <h3 className="text-sm font-semibold text-[#F0EDE8]">No Real SOS Alert Selected</h3>
+          <p className="text-xs text-[#A3A3A3]">
+            Once a gateway uploads an SOS packet to <code className="text-[#F97316]">POST /api/sos</code>, select it above to replay its recorded route.
           </p>
         </div>
       ) : (
@@ -442,9 +442,9 @@ export const JudgeModePage: React.FC<JudgeModePageProps> = ({
       )}
 
       {subMode === 'replay' && (
-        <p className="text-[11px] text-[#94A3B8] text-center">
+        <p className="text-[11px] text-[#A3A3A3] text-center">
           RECORDED ROUTE REPLAY: This visualization replays the recorded{' '}
-          <code className="text-[#38BDF8]">hopPath</code> metadata from the stored packet; it is
+          <code className="text-[#F97316]">hopPath</code> metadata from the stored packet; it is
           not a live capture or historical timing recording of Bluetooth radio transmissions.
         </p>
       )}

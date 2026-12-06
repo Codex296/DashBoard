@@ -72,7 +72,7 @@ export const AnalyticsPanel: React.FC<AnalyticsPanelProps> = ({ alerts }) => {
     }
     const gps = [
       { name: 'With GPS', value: withGps, color: '#22C55E' },
-      { name: 'Without GPS', value: withoutGps, color: '#64748B' },
+      { name: 'Without GPS', value: withoutGps, color: '#A3A3A3' },
     ];
 
     const recent = alerts.slice(0, 5);
@@ -87,10 +87,10 @@ export const AnalyticsPanel: React.FC<AnalyticsPanelProps> = ({ alerts }) => {
 
   if (alerts.length === 0) {
     return (
-      <div className="bg-[#111C2E] border border-slate-800 rounded-lg p-10 flex flex-col items-center justify-center text-center">
-        <BarChart3 className="w-10 h-10 text-slate-600 mb-3" />
-        <h2 className="text-base font-semibold text-[#F8FAFC]">No Analytics Data Yet</h2>
-        <p className="text-xs text-[#94A3B8] mt-1 max-w-md">
+      <div className="bg-[#202020] border border-[#383838] rounded-lg p-10 flex flex-col items-center justify-center text-center">
+        <BarChart3 className="w-10 h-10 text-[#A3A3A3]/50 mb-3" />
+        <h2 className="text-base font-semibold text-[#F0EDE8]">No Analytics Data Yet</h2>
+        <p className="text-xs text-[#A3A3A3] mt-1 max-w-md">
           Charts are computed directly from live backend SOS packets. Once alerts arrive, this
           panel will display timeline trends, hop distributions, and GPS availability.
         </p>
@@ -100,28 +100,28 @@ export const AnalyticsPanel: React.FC<AnalyticsPanelProps> = ({ alerts }) => {
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-      <div className="bg-[#111C2E] border border-slate-800 rounded-lg p-4">
-        <h3 className="text-sm font-semibold text-[#F8FAFC] mb-1">SOS Alerts Over Time</h3>
-        <p className="text-xs text-[#94A3B8] mb-4">Grouped by original creation hour</p>
+      <div className="bg-[#202020] border border-[#383838] rounded-lg p-4">
+        <h3 className="text-sm font-semibold text-[#F0EDE8] mb-1">SOS Alerts Over Time</h3>
+        <p className="text-xs text-[#A3A3A3] mb-4">Grouped by original creation hour</p>
         <div className="h-64">
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={timelineData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#1E293B" />
-              <XAxis dataKey="label" stroke="#94A3B8" fontSize={11} />
-              <YAxis stroke="#94A3B8" fontSize={11} allowDecimals={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#383838" />
+              <XAxis dataKey="label" stroke="#A3A3A3" fontSize={11} />
+              <YAxis stroke="#A3A3A3" fontSize={11} allowDecimals={false} />
               <Tooltip
                 contentStyle={{
-                  backgroundColor: '#17243A',
-                  borderColor: '#334155',
-                  color: '#F8FAFC',
+                  backgroundColor: '#343434',
+                  borderColor: '#383838',
+                  color: '#F0EDE8',
                   fontSize: '12px',
                 }}
               />
               <Area
                 type="monotone"
                 dataKey="count"
-                stroke="#EF4444"
-                fill="#EF4444"
+                stroke="#E5484D"
+                fill="#E5484D"
                 fillOpacity={0.2}
                 name="Alerts"
               />
@@ -130,32 +130,32 @@ export const AnalyticsPanel: React.FC<AnalyticsPanelProps> = ({ alerts }) => {
         </div>
       </div>
 
-      <div className="bg-[#111C2E] border border-slate-800 rounded-lg p-4">
-        <h3 className="text-sm font-semibold text-[#F8FAFC] mb-1">Alerts by Hop Count</h3>
-        <p className="text-xs text-[#94A3B8] mb-4">Distribution of mesh relay hops</p>
+      <div className="bg-[#202020] border border-[#383838] rounded-lg p-4">
+        <h3 className="text-sm font-semibold text-[#F0EDE8] mb-1">Alerts by Hop Count</h3>
+        <p className="text-xs text-[#A3A3A3] mb-4">Distribution of mesh relay hops</p>
         <div className="h-64">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={hopData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#1E293B" />
-              <XAxis dataKey="hops" stroke="#94A3B8" fontSize={11} />
-              <YAxis stroke="#94A3B8" fontSize={11} allowDecimals={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#383838" />
+              <XAxis dataKey="hops" stroke="#A3A3A3" fontSize={11} />
+              <YAxis stroke="#A3A3A3" fontSize={11} allowDecimals={false} />
               <Tooltip
                 contentStyle={{
-                  backgroundColor: '#17243A',
-                  borderColor: '#334155',
-                  color: '#F8FAFC',
+                  backgroundColor: '#343434',
+                  borderColor: '#383838',
+                  color: '#F0EDE8',
                   fontSize: '12px',
                 }}
               />
-              <Bar dataKey="count" fill="#38BDF8" radius={[4, 4, 0, 0]} name="Alerts" />
+              <Bar dataKey="count" fill="#F97316" radius={[4, 4, 0, 0]} name="Alerts" />
             </BarChart>
           </ResponsiveContainer>
         </div>
       </div>
 
-      <div className="bg-[#111C2E] border border-slate-800 rounded-lg p-4">
-        <h3 className="text-sm font-semibold text-[#F8FAFC] mb-1">GPS Coordinate Availability</h3>
-        <p className="text-xs text-[#94A3B8] mb-4">
+      <div className="bg-[#202020] border border-[#383838] rounded-lg p-4">
+        <h3 className="text-sm font-semibold text-[#F0EDE8] mb-1">GPS Coordinate Availability</h3>
+        <p className="text-xs text-[#A3A3A3] mb-4">
           Alerts with valid coordinates vs. alerts without GPS
         </p>
         <div className="h-64 flex items-center justify-center">
@@ -177,9 +177,9 @@ export const AnalyticsPanel: React.FC<AnalyticsPanelProps> = ({ alerts }) => {
               </Pie>
               <Tooltip
                 contentStyle={{
-                  backgroundColor: '#17243A',
-                  borderColor: '#334155',
-                  color: '#F8FAFC',
+                  backgroundColor: '#343434',
+                  borderColor: '#383838',
+                  color: '#F0EDE8',
                   fontSize: '12px',
                 }}
               />
@@ -193,32 +193,32 @@ export const AnalyticsPanel: React.FC<AnalyticsPanelProps> = ({ alerts }) => {
                 className="w-2.5 h-2.5 rounded-full"
                 style={{ backgroundColor: entry.color }}
               />
-              <span className="text-[#94A3B8]">
-                {entry.name}: <strong className="text-[#F8FAFC]">{entry.value}</strong>
+              <span className="text-[#A3A3A3]">
+                {entry.name}: <strong className="text-[#F0EDE8]">{entry.value}</strong>
               </span>
             </div>
           ))}
         </div>
       </div>
 
-      <div className="bg-[#111C2E] border border-slate-800 rounded-lg p-4">
-        <h3 className="text-sm font-semibold text-[#F8FAFC] mb-1">Recent Relay Activity</h3>
-        <p className="text-xs text-[#94A3B8] mb-3">Latest 5 SOS packets uploaded by gateways</p>
+      <div className="bg-[#202020] border border-[#383838] rounded-lg p-4">
+        <h3 className="text-sm font-semibold text-[#F0EDE8] mb-1">Recent Relay Activity</h3>
+        <p className="text-xs text-[#A3A3A3] mb-3">Latest 5 SOS packets uploaded by gateways</p>
         <div className="space-y-2.5">
           {recentActivity.map((alert) => (
             <div
               key={alert.packetId}
-              className="bg-[#17243A] border border-slate-700/60 rounded-md p-3 flex items-center justify-between gap-3 text-xs"
+              className="bg-[#343434] border border-[#383838] rounded-md p-3 flex items-center justify-between gap-3 text-xs"
             >
               <div className="min-w-0">
-                <p className="font-semibold text-[#F8FAFC] truncate">
+                <p className="font-semibold text-[#F0EDE8] truncate">
                   {alert.senderName} → {alert.gatewayName}
                 </p>
-                <p className="text-[#94A3B8] truncate mt-0.5">{alert.message}</p>
+                <p className="text-[#A3A3A3] truncate mt-0.5">{alert.message}</p>
               </div>
               <div className="text-right shrink-0">
-                <span className="text-[#38BDF8] font-mono block">{alert.hopCount} hops</span>
-                <span className="text-[10px] text-[#94A3B8]">
+                <span className="text-[#F97316] font-mono block">{alert.hopCount} hops</span>
+                <span className="text-[10px] text-[#A3A3A3]">
                   {formatTimestamp(alert.receivedAtMs ?? alert.uploadedAtMs)}
                 </span>
               </div>

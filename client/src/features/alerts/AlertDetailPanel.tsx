@@ -16,10 +16,10 @@ export const AlertDetailPanel: React.FC<AlertDetailPanelProps> = ({
 }) => {
   if (!alert) {
     return (
-      <div className="bg-[#111C2E] border border-slate-800 rounded-lg p-5 flex flex-col items-center justify-center text-center min-h-[260px]">
-        <Radio className="w-7 h-7 text-slate-600 mb-2" />
-        <p className="text-sm font-medium text-[#F8FAFC]">No Alert Selected</p>
-        <p className="text-xs text-[#94A3B8] mt-1 max-w-xs">
+      <div className="bg-[#202020] border border-[#383838] rounded-lg p-5 flex flex-col items-center justify-center text-center min-h-[260px]">
+        <Radio className="w-7 h-7 text-[#A3A3A3]/50 mb-2" />
+        <p className="text-sm font-medium text-[#F0EDE8]">No Alert Selected</p>
+        <p className="text-xs text-[#A3A3A3] mt-1 max-w-xs">
           Select an SOS alert from the Live Feed, Map, or Alert History to inspect its full
           packet metadata and hop path.
         </p>
@@ -32,12 +32,12 @@ export const AlertDetailPanel: React.FC<AlertDetailPanelProps> = ({
   return (
     <div
       data-testid="alert-detail-panel"
-      className="bg-[#111C2E] border border-slate-800 rounded-lg overflow-hidden"
+      className="bg-[#202020] border border-[#383838] rounded-lg overflow-hidden"
     >
-      <div className="px-4 py-3 border-b border-slate-800 flex items-center justify-between bg-[#17243A]/60">
+      <div className="px-4 py-3 border-b border-[#383838] flex items-center justify-between bg-[#343434]/60">
         <div className="flex items-center gap-2 min-w-0">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#EF4444] shrink-0" />
-          <h3 className="text-sm font-semibold text-[#F8FAFC] truncate">
+          <span className="w-2.5 h-2.5 rounded-full bg-[#E5484D] shrink-0" />
+          <h3 className="text-sm font-semibold text-[#F0EDE8] truncate">
             Alert Detail — {alert.senderName}
           </h3>
         </div>
@@ -46,7 +46,7 @@ export const AlertDetailPanel: React.FC<AlertDetailPanelProps> = ({
             <button
               type="button"
               onClick={() => onDismiss(alert.packetId)}
-              className="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded bg-[#EF4444]/15 hover:bg-[#EF4444]/25 text-[#EF4444] border border-[#EF4444]/40 cursor-pointer"
+              className="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded bg-[#E5484D]/15 hover:bg-[#E5484D]/25 text-[#E5484D] border border-[#E5484D]/40 cursor-pointer"
             >
               <Trash2 className="w-3.5 h-3.5" />
               Clear Alert
@@ -56,7 +56,7 @@ export const AlertDetailPanel: React.FC<AlertDetailPanelProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="text-[#94A3B8] hover:text-[#F8FAFC] p-1 rounded cursor-pointer"
+              className="text-[#A3A3A3] hover:text-[#F0EDE8] p-1 rounded cursor-pointer"
               aria-label="Close detail panel"
             >
               <X className="w-4 h-4" />
@@ -67,17 +67,17 @@ export const AlertDetailPanel: React.FC<AlertDetailPanelProps> = ({
 
       <div className="p-4 space-y-4 text-xs">
         {/* Emergency Message */}
-        <div className="bg-[#0B1220] border border-[#EF4444]/30 rounded-md p-3">
-          <p className="text-[11px] uppercase tracking-wider text-[#EF4444] font-semibold mb-1">
+        <div className="bg-[#121212] border border-[#E5484D]/30 rounded-md p-3">
+          <p className="text-[11px] uppercase tracking-wider text-[#E5484D] font-semibold mb-1">
             Emergency Message
           </p>
-          <p className="text-sm text-[#F8FAFC] whitespace-pre-wrap break-words">{alert.message}</p>
+          <p className="text-sm text-[#F0EDE8] whitespace-pre-wrap break-words">{alert.message}</p>
         </div>
 
         {/* Location Status */}
-        <div className="bg-[#17243A] border border-slate-700/60 rounded-md p-3">
+        <div className="bg-[#343434] border border-[#383838] rounded-md p-3">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-[11px] uppercase tracking-wider text-[#94A3B8] font-semibold">
+            <span className="text-[11px] uppercase tracking-wider text-[#A3A3A3] font-semibold">
               Original Sender Location
             </span>
             {coords ? (
@@ -86,7 +86,7 @@ export const AlertDetailPanel: React.FC<AlertDetailPanelProps> = ({
                 {coords.source === 'loc_text' ? 'Parsed from LOC text' : 'Explicit GPS'}
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1 text-[11px] text-[#94A3B8]">
+              <span className="inline-flex items-center gap-1 text-[11px] text-[#A3A3A3]">
                 <MapPinOff className="w-3.5 h-3.5" />
                 Location unavailable
               </span>
@@ -95,8 +95,8 @@ export const AlertDetailPanel: React.FC<AlertDetailPanelProps> = ({
 
           <div className="grid grid-cols-3 gap-2 font-mono text-[11px]">
             <div>
-              <span className="text-[#94A3B8] block">latitude</span>
-              <span className="text-[#F8FAFC]">
+              <span className="text-[#A3A3A3] block">latitude</span>
+              <span className="text-[#F0EDE8]">
                 {alert.latitude !== null
                   ? alert.latitude.toFixed(6)
                   : coords
@@ -105,8 +105,8 @@ export const AlertDetailPanel: React.FC<AlertDetailPanelProps> = ({
               </span>
             </div>
             <div>
-              <span className="text-[#94A3B8] block">longitude</span>
-              <span className="text-[#F8FAFC]">
+              <span className="text-[#A3A3A3] block">longitude</span>
+              <span className="text-[#F0EDE8]">
                 {alert.longitude !== null
                   ? alert.longitude.toFixed(6)
                   : coords
@@ -115,8 +115,8 @@ export const AlertDetailPanel: React.FC<AlertDetailPanelProps> = ({
               </span>
             </div>
             <div>
-              <span className="text-[#94A3B8] block">accuracyMeters</span>
-              <span className="text-[#F8FAFC]">
+              <span className="text-[#A3A3A3] block">accuracyMeters</span>
+              <span className="text-[#F0EDE8]">
                 {alert.accuracyMeters !== null ? `${alert.accuracyMeters} m` : 'Accuracy unavailable'}
               </span>
             </div>
@@ -125,35 +125,35 @@ export const AlertDetailPanel: React.FC<AlertDetailPanelProps> = ({
 
         {/* Hop Path */}
         <div>
-          <p className="text-[11px] uppercase tracking-wider text-[#94A3B8] font-semibold mb-2">
+          <p className="text-[11px] uppercase tracking-wider text-[#A3A3A3] font-semibold mb-2">
             Mesh Hop Path ({alert.hopCount} {alert.hopCount === 1 ? 'hop' : 'hops'})
           </p>
           <div className="flex flex-wrap items-center gap-1.5">
             {alert.hopPath.length > 0 ? (
               alert.hopPath.map((node, index) => (
                 <React.Fragment key={`${node}-${index}`}>
-                  <span className="px-2 py-1 rounded bg-[#17243A] border border-slate-700 text-[#F8FAFC] font-medium">
+                  <span className="px-2 py-1 rounded bg-[#343434] border border-[#383838] text-[#F0EDE8] font-medium">
                     {node}
                     {index === 0 && (
-                      <span className="ml-1 text-[10px] text-[#EF4444]">(Sender)</span>
+                      <span className="ml-1 text-[10px] text-[#E5484D]">(Sender)</span>
                     )}
                     {index === alert.hopPath.length - 1 && index > 0 && (
-                      <span className="ml-1 text-[10px] text-[#38BDF8]">(Gateway)</span>
+                      <span className="ml-1 text-[10px] text-[#F97316]">(Gateway)</span>
                     )}
                   </span>
                   {index < alert.hopPath.length - 1 && (
-                    <GitCommitHorizontal className="w-3.5 h-3.5 text-[#38BDF8]" />
+                    <GitCommitHorizontal className="w-3.5 h-3.5 text-[#F97316]" />
                   )}
                 </React.Fragment>
               ))
             ) : (
-              <span className="text-[#94A3B8]">No hop path recorded</span>
+              <span className="text-[#A3A3A3]">No hop path recorded</span>
             )}
           </div>
         </div>
 
         {/* Complete Packet Metadata */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-slate-800">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-[#383838]">
           <MetadataField label="packetId" value={alert.packetId} mono />
           <MetadataField label="senderNodeId" value={alert.senderNodeId} mono />
           <MetadataField label="senderName" value={alert.senderName} />
@@ -170,8 +170,8 @@ export const AlertDetailPanel: React.FC<AlertDetailPanelProps> = ({
           />
         </div>
 
-        <div className="flex items-start gap-2 text-[11px] text-[#94A3B8] bg-[#17243A]/50 border border-slate-800 rounded p-2.5">
-          <ShieldAlert className="w-4 h-4 text-[#F59E0B] shrink-0 mt-0.5" />
+        <div className="flex items-start gap-2 text-[11px] text-[#A3A3A3] bg-[#343434]/50 border border-[#383838] rounded p-2.5">
+          <ShieldAlert className="w-4 h-4 text-[#EAB308] shrink-0 mt-0.5" />
           <span>
             Prototype display only. This dashboard logs gateway-relayed SOS packets and does not
             confirm emergency-services dispatch or guaranteed delivery.
@@ -187,10 +187,10 @@ const MetadataField: React.FC<{ label: string; value: string; mono?: boolean }> 
   value,
   mono,
 }) => (
-  <div className="bg-[#0B1220]/70 border border-slate-800/80 rounded px-2.5 py-2 min-w-0">
-    <span className="text-[10px] text-[#94A3B8] block">{label}</span>
+  <div className="bg-[#121212]/70 border border-[#383838] rounded px-2.5 py-2 min-w-0">
+    <span className="text-[10px] text-[#A3A3A3] block">{label}</span>
     <span
-      className={`text-xs text-[#F8FAFC] break-all block mt-0.5 ${mono ? 'font-mono' : ''}`}
+      className={`text-xs text-[#F0EDE8] break-all block mt-0.5 ${mono ? 'font-mono' : ''}`}
     >
       {value}
     </span>

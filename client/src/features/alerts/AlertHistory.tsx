@@ -60,12 +60,12 @@ export const AlertHistory: React.FC<AlertHistoryProps> = ({
   }, [alerts, searchQuery, gpsFilter, hopFilter, sortOrder]);
 
   return (
-    <div className="bg-[#111C2E] border border-slate-800 rounded-lg overflow-hidden">
-      <div className="p-4 border-b border-slate-800 space-y-3">
+    <div className="bg-[#202020] border border-[#383838] rounded-lg overflow-hidden">
+      <div className="p-4 border-b border-[#383838] space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-base font-semibold text-[#F8FAFC]">Alert History</h2>
-            <p className="text-xs text-[#94A3B8]">
+            <h2 className="text-base font-semibold text-[#F0EDE8]">Alert History</h2>
+            <p className="text-xs text-[#A3A3A3]">
               Search and filter all stored SOS packets ({filteredAlerts.length} of {alerts.length})
             </p>
           </div>
@@ -74,13 +74,13 @@ export const AlertHistory: React.FC<AlertHistoryProps> = ({
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
           {/* Search */}
           <div className="relative">
-            <Search className="w-4 h-4 text-[#94A3B8] absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#A3A3A3] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search sender, packet ID, message..."
-              className="w-full bg-[#0B1220] border border-slate-700 rounded-md pl-9 pr-3 py-1.5 text-xs text-[#F8FAFC] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#38BDF8]"
+              className="w-full bg-[#121212] border border-[#383838] rounded-md pl-9 pr-3 py-1.5 text-xs text-[#F0EDE8] placeholder:text-[#A3A3A3] focus:outline-none focus:border-[#F97316]"
             />
           </div>
 
@@ -89,7 +89,7 @@ export const AlertHistory: React.FC<AlertHistoryProps> = ({
             aria-label="Filter by GPS availability"
             value={gpsFilter}
             onChange={(e) => setGpsFilter(e.target.value as GpsFilter)}
-            className="bg-[#0B1220] border border-slate-700 rounded-md px-3 py-1.5 text-xs text-[#F8FAFC] focus:outline-none focus:border-[#38BDF8]"
+            className="bg-[#121212] border border-[#383838] rounded-md px-3 py-1.5 text-xs text-[#F0EDE8] focus:outline-none focus:border-[#F97316]"
           >
             <option value="all">All GPS States</option>
             <option value="with_gps">With GPS Location</option>
@@ -101,7 +101,7 @@ export const AlertHistory: React.FC<AlertHistoryProps> = ({
             aria-label="Filter by hop count"
             value={hopFilter}
             onChange={(e) => setHopFilter(e.target.value)}
-            className="bg-[#0B1220] border border-slate-700 rounded-md px-3 py-1.5 text-xs text-[#F8FAFC] focus:outline-none focus:border-[#38BDF8]"
+            className="bg-[#121212] border border-[#383838] rounded-md px-3 py-1.5 text-xs text-[#F0EDE8] focus:outline-none focus:border-[#F97316]"
           >
             <option value="all">All Hop Counts</option>
             {availableHops.map((hop) => (
@@ -115,16 +115,16 @@ export const AlertHistory: React.FC<AlertHistoryProps> = ({
           <button
             type="button"
             onClick={() => setSortOrder((prev) => (prev === 'newest' ? 'oldest' : 'newest'))}
-            className="flex items-center justify-center gap-2 bg-[#17243A] hover:bg-slate-700/80 border border-slate-700 rounded-md px-3 py-1.5 text-xs text-[#F8FAFC] cursor-pointer"
+            className="flex items-center justify-center gap-2 bg-[#343434] hover:bg-[#343434]/80 border border-[#383838] rounded-md px-3 py-1.5 text-xs text-[#F0EDE8] cursor-pointer"
           >
-            <ArrowUpDown className="w-3.5 h-3.5 text-[#38BDF8]" />
+            <ArrowUpDown className="w-3.5 h-3.5 text-[#F97316]" />
             <span>{sortOrder === 'newest' ? 'Sort: Newest First' : 'Sort: Oldest First'}</span>
           </button>
         </div>
       </div>
 
       {filteredAlerts.length === 0 ? (
-        <div className="p-8 text-center text-xs text-[#94A3B8]">
+        <div className="p-8 text-center text-xs text-[#A3A3A3]">
           {alerts.length === 0
             ? 'No SOS alerts have been recorded yet.'
             : 'No alerts match the current search or filter criteria.'}
@@ -133,7 +133,7 @@ export const AlertHistory: React.FC<AlertHistoryProps> = ({
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-[#17243A]/70 text-[#94A3B8] border-b border-slate-800">
+              <tr className="bg-[#343434]/70 text-[#A3A3A3] border-b border-[#383838]">
                 <th className="py-2.5 px-4 font-medium">Sender</th>
                 <th className="py-2.5 px-4 font-medium">Message</th>
                 <th className="py-2.5 px-4 font-medium">Hops</th>
@@ -143,7 +143,7 @@ export const AlertHistory: React.FC<AlertHistoryProps> = ({
                 <th className="py-2.5 px-4 font-medium">Packet ID</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/70">
+            <tbody className="divide-y divide-[#383838]">
               {filteredAlerts.map((alert) => {
                 const coords = getEffectiveCoordinates(alert);
                 const isSelected = alert.packetId === selectedPacketId;
@@ -152,17 +152,17 @@ export const AlertHistory: React.FC<AlertHistoryProps> = ({
                     key={alert.packetId}
                     onClick={() => onSelectAlert(alert)}
                     className={`cursor-pointer transition-colors ${
-                      isSelected ? 'bg-[#17243A]' : 'hover:bg-[#17243A]/50'
+                      isSelected ? 'bg-[#343434]' : 'hover:bg-[#343434]/50'
                     }`}
                   >
-                    <td className="py-2.5 px-4 font-medium text-[#F8FAFC] whitespace-nowrap">
+                    <td className="py-2.5 px-4 font-medium text-[#F0EDE8] whitespace-nowrap">
                       {alert.senderName}
                     </td>
-                    <td className="py-2.5 px-4 text-slate-200 max-w-xs truncate">
+                    <td className="py-2.5 px-4 text-[#F0EDE8]/90 max-w-xs truncate">
                       {alert.message}
                     </td>
-                    <td className="py-2.5 px-4 font-mono text-[#38BDF8]">{alert.hopCount}</td>
-                    <td className="py-2.5 px-4 text-[#94A3B8] whitespace-nowrap">
+                    <td className="py-2.5 px-4 font-mono text-[#F97316]">{alert.hopCount}</td>
+                    <td className="py-2.5 px-4 text-[#A3A3A3] whitespace-nowrap">
                       {alert.gatewayName}
                     </td>
                     <td className="py-2.5 px-4 whitespace-nowrap">
@@ -172,16 +172,16 @@ export const AlertHistory: React.FC<AlertHistoryProps> = ({
                           {coords.latitude.toFixed(4)}, {coords.longitude.toFixed(4)}
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 text-[#94A3B8]">
+                        <span className="inline-flex items-center gap-1 text-[#A3A3A3]">
                           <MapPinOff className="w-3.5 h-3.5" />
                           Unavailable
                         </span>
                       )}
                     </td>
-                    <td className="py-2.5 px-4 text-[#94A3B8] whitespace-nowrap">
+                    <td className="py-2.5 px-4 text-[#A3A3A3] whitespace-nowrap">
                       {formatTimestamp(alert.createdAtMs)}
                     </td>
-                    <td className="py-2.5 px-4 font-mono text-[11px] text-[#94A3B8]">
+                    <td className="py-2.5 px-4 font-mono text-[11px] text-[#A3A3A3]">
                       {alert.packetId.slice(0, 12)}…
                     </td>
                   </tr>

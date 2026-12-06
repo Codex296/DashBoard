@@ -21,14 +21,14 @@ export const LiveAlertFeed: React.FC<LiveAlertFeedProps> = ({
   const [confirmClearAll, setConfirmClearAll] = useState(false);
 
   return (
-    <div className="bg-[#111C2E] border border-slate-800 rounded-lg flex flex-col h-full overflow-hidden">
-      <div className="px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-2">
+    <div className="bg-[#202020] border border-[#383838] rounded-lg flex flex-col h-full overflow-hidden">
+      <div className="px-4 py-3 border-b border-[#383838] flex items-center justify-between gap-2">
         <div>
-          <h2 className="text-sm font-semibold text-[#F8FAFC] flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#EF4444]" />
+          <h2 className="text-sm font-semibold text-[#F0EDE8] flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-[#E5484D]" />
             Live SOS Feed
           </h2>
-          <p className="text-[11px] text-[#94A3B8]">
+          <p className="text-[11px] text-[#A3A3A3]">
             Emergency-addressed packets via mesh gateways
           </p>
         </div>
@@ -44,14 +44,14 @@ export const LiveAlertFeed: React.FC<LiveAlertFeedProps> = ({
                     setConfirmClearAll(false);
                     onClearQueue();
                   }}
-                  className="text-[11px] font-semibold px-2 py-1 rounded bg-[#EF4444] hover:bg-red-600 text-white cursor-pointer"
+                  className="text-[11px] font-semibold px-2 py-1 rounded bg-[#E5484D] hover:bg-[#E5484D]/85 text-[#F0EDE8] cursor-pointer"
                 >
                   Confirm Clear
                 </button>
                 <button
                   type="button"
                   onClick={() => setConfirmClearAll(false)}
-                  className="text-[11px] px-2 py-1 rounded bg-slate-800 text-[#94A3B8] hover:text-[#F8FAFC] cursor-pointer"
+                  className="text-[11px] px-2 py-1 rounded bg-[#343434] text-[#A3A3A3] hover:text-[#F0EDE8] cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -61,7 +61,7 @@ export const LiveAlertFeed: React.FC<LiveAlertFeedProps> = ({
                 type="button"
                 data-testid="clear-queue-btn"
                 onClick={() => setConfirmClearAll(true)}
-                className="inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded bg-[#17243A] hover:bg-[#EF4444]/15 hover:text-[#EF4444] hover:border-[#EF4444]/40 text-[#94A3B8] border border-slate-700/70 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded bg-[#343434] hover:bg-[#E5484D]/15 hover:text-[#E5484D] hover:border-[#E5484D]/40 text-[#A3A3A3] border border-[#383838] transition-colors cursor-pointer"
                 title="Clear all addressed SOS alerts from the queue"
               >
                 <Trash2 className="w-3 h-3" />
@@ -69,23 +69,23 @@ export const LiveAlertFeed: React.FC<LiveAlertFeedProps> = ({
               </button>
             )
           )}
-          <span className="text-xs font-mono px-2 py-0.5 rounded bg-[#17243A] text-[#94A3B8] border border-slate-700/70">
+          <span className="text-xs font-mono px-2 py-0.5 rounded bg-[#343434] text-[#A3A3A3] border border-[#383838]">
             {alerts.length}
           </span>
         </div>
       </div>
 
       {alerts.length === 0 ? (
-        <div className="flex-1 flex flex-col items-center justify-center p-6 text-center text-[#94A3B8]">
-          <Radio className="w-8 h-8 mb-2 text-slate-600" />
-          <p className="text-sm font-medium text-[#F8FAFC]">No SOS alerts received yet</p>
+        <div className="flex-1 flex flex-col items-center justify-center p-6 text-center text-[#A3A3A3]">
+          <Radio className="w-8 h-8 mb-2 text-[#A3A3A3]/50" />
+          <p className="text-sm font-medium text-[#F0EDE8]">No SOS alerts received yet</p>
           <p className="text-xs mt-1 max-w-[240px]">
             Waiting for gateway devices to upload SOS packets to{' '}
-            <code className="text-[#38BDF8]">POST /api/sos</code>.
+            <code className="text-[#F97316]">POST /api/sos</code>.
           </p>
         </div>
       ) : (
-        <div className="flex-1 overflow-y-auto divide-y divide-slate-800/70">
+        <div className="flex-1 overflow-y-auto divide-y divide-[#383838]">
           {alerts.map((alert) => {
             const coords = getEffectiveCoordinates(alert);
             const isSelected = alert.packetId === selectedPacketId;
@@ -106,17 +106,17 @@ export const LiveAlertFeed: React.FC<LiveAlertFeedProps> = ({
                 data-testid={`feed-item-${alert.packetId}`}
                 className={`w-full text-left p-3.5 transition-colors border-l-4 cursor-pointer ${
                   isSelected
-                    ? 'bg-[#17243A] border-l-[#38BDF8]'
-                    : 'hover:bg-[#17243A]/60 border-l-[#EF4444]'
+                    ? 'bg-[#343434] border-l-[#F97316]'
+                    : 'hover:bg-[#343434]/60 border-l-[#E5484D]'
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="text-sm font-semibold text-[#F8FAFC] truncate">
+                      <span className="text-sm font-semibold text-[#F0EDE8] truncate">
                         {alert.senderName}
                       </span>
-                      <span className="text-[10px] font-semibold uppercase px-1.5 py-0.5 rounded bg-[#EF4444]/15 text-[#EF4444] border border-[#EF4444]/30">
+                      <span className="text-[10px] font-semibold uppercase px-1.5 py-0.5 rounded bg-[#E5484D]/15 text-[#E5484D] border border-[#E5484D]/30">
                         SOS
                       </span>
                     </div>
@@ -136,7 +136,7 @@ export const LiveAlertFeed: React.FC<LiveAlertFeedProps> = ({
                         {coords.source === 'loc_text' ? 'LOC' : 'GPS'}
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded bg-slate-800 text-[#94A3B8] border border-slate-700">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded bg-[#343434] text-[#A3A3A3] border border-[#383838]">
                         <MapPinOff className="w-3 h-3" />
                         No GPS
                       </span>
@@ -150,7 +150,7 @@ export const LiveAlertFeed: React.FC<LiveAlertFeedProps> = ({
                           e.stopPropagation();
                           onDismissAlert(alert.packetId);
                         }}
-                        className="p-1 rounded text-[#94A3B8] hover:text-[#EF4444] hover:bg-[#EF4444]/10 cursor-pointer"
+                        className="p-1 rounded text-[#A3A3A3] hover:text-[#E5484D] hover:bg-[#E5484D]/10 cursor-pointer"
                         title="Clear addressed alert"
                         aria-label={`Clear alert from ${alert.senderName}`}
                       >
@@ -160,23 +160,23 @@ export const LiveAlertFeed: React.FC<LiveAlertFeedProps> = ({
                   </div>
                 </div>
 
-                <p className="text-xs text-slate-200 mt-1.5 line-clamp-2">{alert.message}</p>
+                <p className="text-xs text-[#F0EDE8]/90 mt-1.5 line-clamp-2">{alert.message}</p>
 
-                <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#94A3B8]">
+                <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#A3A3A3]">
                   <span className="inline-flex items-center gap-1">
-                    <ArrowRight className="w-3 h-3 text-[#38BDF8]" />
+                    <ArrowRight className="w-3 h-3 text-[#F97316]" />
                     {alert.hopCount} {alert.hopCount === 1 ? 'hop' : 'hops'}
                   </span>
                   <span>GW: {alert.gatewayName}</span>
                 </div>
 
-                <div className="mt-1.5 flex flex-col gap-0.5 text-[10px] text-[#94A3B8]">
+                <div className="mt-1.5 flex flex-col gap-0.5 text-[10px] text-[#A3A3A3]">
                   <span className="inline-flex items-center gap-1">
                     <Clock className="w-3 h-3" />
                     Created: {formatTimestamp(alert.createdAtMs)}
                   </span>
                   <span className="inline-flex items-center gap-1">
-                    <Clock className="w-3 h-3 text-[#38BDF8]" />
+                    <Clock className="w-3 h-3 text-[#F97316]" />
                     Received: {formatTimestamp(receivedTime)}
                   </span>
                 </div>

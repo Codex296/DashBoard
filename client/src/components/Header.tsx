@@ -56,14 +56,14 @@ export const Header: React.FC<HeaderProps> = ({
     },
     checking: {
       label: 'Checking Backend...',
-      classes: 'bg-[#F59E0B]/15 text-[#F59E0B] border-[#F59E0B]/40',
-      dot: 'bg-[#F59E0B]',
+      classes: 'bg-[#EAB308]/15 text-[#EAB308] border-[#EAB308]/40',
+      dot: 'bg-[#EAB308]',
       Icon: Activity,
     },
     disconnected: {
       label: 'Backend Disconnected',
-      classes: 'bg-[#EF4444]/15 text-[#EF4444] border-[#EF4444]/40',
-      dot: 'bg-[#EF4444]',
+      classes: 'bg-[#E5484D]/15 text-[#E5484D] border-[#E5484D]/40',
+      dot: 'bg-[#E5484D]',
       Icon: WifiOff,
     },
   }[backendStatus];
@@ -79,22 +79,22 @@ export const Header: React.FC<HeaderProps> = ({
   ];
 
   return (
-    <header className="bg-[#111C2E] border-b border-slate-800 px-4 lg:px-6 py-3">
+    <header className="bg-[#181818] border-b border-[#383838] px-4 lg:px-6 py-3">
       <div className="max-w-[1600px] mx-auto flex flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-4">
           {/* Brand */}
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-[#EF4444]/15 border border-[#EF4444]/40 flex items-center justify-center text-[#EF4444]">
+            <div className="w-10 h-10 rounded-lg bg-[#E5484D]/15 border border-[#E5484D]/40 flex items-center justify-center text-[#E5484D]">
               <Radio className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-lg font-bold tracking-wider text-[#F8FAFC]">HOPLINK</h1>
-                <span className="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-[#38BDF8]/15 text-[#38BDF8] border border-[#38BDF8]/30">
+                <h1 className="text-lg font-bold tracking-wider text-[#F0EDE8]">HOPLINK</h1>
+                <span className="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-[#F97316]/15 text-[#F97316] border border-[#F97316]/40">
                   Prototype
                 </span>
               </div>
-              <p className="text-xs text-[#94A3B8]">Emergency Dispatch Dashboard</p>
+              <p className="text-xs text-[#A3A3A3]">Emergency Dispatch Dashboard</p>
             </div>
           </div>
 
@@ -109,25 +109,25 @@ export const Header: React.FC<HeaderProps> = ({
               <span>{statusConfig.label}</span>
             </div>
 
-            <div className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#17243A] border border-slate-700/70 text-[#94A3B8]">
-              <Activity className="w-3.5 h-3.5 text-[#38BDF8]" />
+            <div className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#202020] border border-[#383838] text-[#A3A3A3]">
+              <Activity className="w-3.5 h-3.5 text-[#F97316]" />
               <span>{isPolling ? 'Polling: 2s' : 'Polling Stopped'}</span>
             </div>
 
-            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#17243A] border border-slate-700/70 text-[#94A3B8]">
-              <RefreshCw className="w-3.5 h-3.5 text-[#38BDF8]" />
+            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#202020] border border-[#383838] text-[#A3A3A3]">
+              <RefreshCw className="w-3.5 h-3.5 text-[#F97316]" />
               <span>Last Refresh: {formatTimeShort(lastRefreshMs)}</span>
             </div>
 
-            <div className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#17243A] border border-slate-700/70 text-[#F8FAFC] font-mono">
-              <Clock className="w-3.5 h-3.5 text-[#94A3B8]" />
+            <div className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#202020] border border-[#383838] text-[#F0EDE8] font-mono">
+              <Clock className="w-3.5 h-3.5 text-[#A3A3A3]" />
               <span>{currentDateTime}</span>
             </div>
 
             <button
               type="button"
               onClick={onManualRefresh}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#17243A] hover:bg-slate-700/80 border border-slate-700 text-[#F8FAFC] transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#202020] hover:bg-[#343434] border border-[#383838] text-[#F0EDE8] transition-colors cursor-pointer"
               title="Refresh alerts now"
             >
               <RefreshCw className="w-3.5 h-3.5" />
@@ -137,7 +137,7 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
 
         {/* Navigation Tabs */}
-        <nav className="flex items-center gap-1 border-t border-slate-800/80 pt-2 overflow-x-auto">
+        <nav className="flex items-center gap-1 border-t border-[#383838] pt-2 overflow-x-auto">
           {tabs.map((tab) => {
             const isActive = activeTab === tab.id;
             return (
@@ -149,17 +149,17 @@ export const Header: React.FC<HeaderProps> = ({
                 className={`px-3.5 py-1.5 rounded-md text-xs font-medium transition-colors flex items-center gap-2 whitespace-nowrap cursor-pointer ${
                   isActive
                     ? tab.highlight
-                      ? 'bg-[#F59E0B]/20 text-[#F59E0B] border border-[#F59E0B]/50'
-                      : 'bg-[#38BDF8]/15 text-[#38BDF8] border border-[#38BDF8]/40'
+                      ? 'bg-[#F97316]/20 text-[#F97316] border border-[#F97316]/50'
+                      : 'bg-[#F97316]/15 text-[#F97316] border border-[#F97316]/40'
                     : tab.highlight
-                      ? 'text-[#F59E0B] hover:bg-[#F59E0B]/10 border border-[#F59E0B]/30'
-                      : 'text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-[#17243A]'
+                      ? 'text-[#F97316] hover:bg-[#F97316]/10 border border-[#F97316]/30'
+                      : 'text-[#A3A3A3] hover:text-[#F0EDE8] hover:bg-[#202020]'
                 }`}
               >
                 {tab.highlight && <Presentation className="w-3.5 h-3.5" />}
                 <span>{tab.label}</span>
                 {typeof tab.badge === 'number' && (
-                  <span className="px-1.5 py-0.2 rounded bg-slate-800 text-[#F8FAFC] text-[10px]">
+                  <span className="px-1.5 py-0.2 rounded bg-[#343434] text-[#F0EDE8] text-[10px]">
                     {tab.badge}
                   </span>
                 )}
@@ -174,8 +174,8 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={onToggleJudgeDemo}
               className={`ml-auto px-3 py-1.5 rounded-md text-xs font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer border ${
                 judgeDemoEnabled
-                  ? 'bg-[#F59E0B] text-[#071018] border-[#F59E0B]'
-                  : 'bg-[#17243A] text-[#F59E0B] border-[#F59E0B]/40 hover:bg-[#F59E0B]/10'
+                  ? 'bg-[#EAB308] text-[#121212] border-[#EAB308]'
+                  : 'bg-[#202020] text-[#EAB308] border-[#EAB308]/40 hover:bg-[#EAB308]/10'
               }`}
               title="Toggle simulated SOS alerts on the Map, Feed, Analytics, and History without writing to the database"
             >

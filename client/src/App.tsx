@@ -71,7 +71,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0B1220] text-[#F8FAFC] flex flex-col">
+    <div className="min-h-screen bg-[#121212] text-[#F0EDE8] flex flex-col">
       <Header
         backendStatus={backendStatus}
         lastRefreshMs={lastRefreshMs}
@@ -94,7 +94,7 @@ export function App() {
         {judgeDemoEnabled && activeTab !== 'judge' && (
           <div
             data-testid="judge-demo-banner"
-            className="bg-[#F59E0B]/15 border border-[#F59E0B]/40 rounded-lg px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs text-[#F59E0B]"
+            className="bg-[#EAB308]/15 border border-[#EAB308]/40 rounded-lg px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs text-[#EAB308]"
           >
             <div className="flex items-center gap-2">
               <FlaskConical className="w-4 h-4 shrink-0" />
@@ -110,7 +110,7 @@ export function App() {
                 setJudgeDemoEnabled(false);
                 setSelectedPacketId(null);
               }}
-              className="px-2.5 py-1 rounded bg-[#F59E0B] text-[#071018] font-semibold cursor-pointer"
+              className="px-2.5 py-1 rounded bg-[#EAB308] text-[#121212] font-semibold cursor-pointer"
             >
               Exit Demo Data (Show Live Data)
             </button>
@@ -119,7 +119,7 @@ export function App() {
         {backendStatus === 'disconnected' && (
           <div
             role="alert"
-            className="bg-[#EF4444]/10 border border-[#EF4444]/40 rounded-lg px-4 py-2.5 flex items-center justify-between gap-3 text-xs text-[#EF4444]"
+            className="bg-[#E5484D]/10 border border-[#E5484D]/40 rounded-lg px-4 py-2.5 flex items-center justify-between gap-3 text-xs text-[#E5484D]"
           >
             <div className="flex items-center gap-2">
               <WifiOff className="w-4 h-4 shrink-0" />

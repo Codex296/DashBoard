@@ -12,12 +12,12 @@ export const ScenarioSelector: React.FC<ScenarioSelectorProps> = ({
   onSelectScenario,
 }) => {
   return (
-    <div className="bg-[#111C2E] border border-slate-800 rounded-lg p-3 space-y-2">
+    <div className="bg-[#202020] border border-[#383838] rounded-lg p-3 space-y-2">
       <div className="flex items-center justify-between">
-        <h3 className="text-xs font-semibold uppercase tracking-wider text-[#94A3B8]">
+        <h3 className="text-xs font-semibold uppercase tracking-wider text-[#A3A3A3]">
           Simulation Scenarios
         </h3>
-        <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#F59E0B]/15 text-[#F59E0B] border border-[#F59E0B]/30">
+        <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#EAB308]/15 text-[#EAB308] border border-[#EAB308]/30">
           SIMULATED
         </span>
       </div>
@@ -33,12 +33,12 @@ export const ScenarioSelector: React.FC<ScenarioSelectorProps> = ({
               data-testid={`scenario-btn-${scenario.id}`}
               className={`text-left p-2.5 rounded-md border transition-colors cursor-pointer ${
                 isSelected
-                  ? 'bg-[#17243A] border-[#38BDF8] text-[#F8FAFC]'
-                  : 'bg-[#0B1220]/70 border-slate-800 text-[#94A3B8] hover:border-slate-700 hover:text-[#F8FAFC]'
+                  ? 'bg-[#343434] border-[#F97316] text-[#F0EDE8]'
+                  : 'bg-[#121212]/70 border-[#383838] text-[#A3A3A3] hover:border-[#F97316]/50 hover:text-[#F0EDE8]'
               }`}
             >
               <p className="text-xs font-semibold truncate">{scenario.title}</p>
-              <p className="text-[10px] text-[#38BDF8] mt-0.5 truncate">{scenario.subtitle}</p>
+              <p className="text-[10px] text-[#F97316] mt-0.5 truncate">{scenario.subtitle}</p>
             </button>
           );
         })}

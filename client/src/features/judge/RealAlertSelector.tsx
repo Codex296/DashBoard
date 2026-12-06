@@ -15,14 +15,14 @@ export const RealAlertSelector: React.FC<RealAlertSelectorProps> = ({
   onSelectAlert,
 }) => {
   return (
-    <div className="bg-[#111C2E] border border-slate-800 rounded-lg p-3 space-y-2.5">
+    <div className="bg-[#202020] border border-[#383838] rounded-lg p-3 space-y-2.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-[#94A3B8]">
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-[#A3A3A3]">
             Select Recorded SOS Alert for Route Replay
           </h3>
-          <p className="text-[11px] text-[#94A3B8] mt-0.5">
-            Reads actual alerts from <code className="text-[#38BDF8]">GET /api/sos</code> without
+          <p className="text-[11px] text-[#A3A3A3] mt-0.5">
+            Reads actual alerts from <code className="text-[#F97316]">GET /api/sos</code> without
             modifying database records.
           </p>
         </div>
@@ -32,8 +32,8 @@ export const RealAlertSelector: React.FC<RealAlertSelectorProps> = ({
       </div>
 
       {alerts.length === 0 ? (
-        <div className="bg-[#0B1220] border border-slate-800 rounded-md p-5 text-center text-xs text-[#94A3B8]">
-          <Radio className="w-6 h-6 mx-auto mb-1.5 text-slate-600" />
+        <div className="bg-[#121212] border border-[#383838] rounded-md p-5 text-center text-xs text-[#A3A3A3]">
+          <Radio className="w-6 h-6 mx-auto mb-1.5 text-[#A3A3A3]/50" />
           No real SOS alerts have been received by the backend yet.
         </div>
       ) : (
@@ -49,12 +49,12 @@ export const RealAlertSelector: React.FC<RealAlertSelectorProps> = ({
                 data-testid={`real-alert-option-${alert.packetId}`}
                 className={`text-left p-2.5 rounded-md border transition-colors cursor-pointer ${
                   isSelected
-                    ? 'bg-[#17243A] border-[#38BDF8]'
-                    : 'bg-[#0B1220]/70 border-slate-800 hover:border-slate-700'
+                    ? 'bg-[#343434] border-[#F97316]'
+                    : 'bg-[#121212]/70 border-[#383838] hover:border-[#F97316]/50'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-[#F8FAFC] truncate">
+                  <span className="text-xs font-semibold text-[#F0EDE8] truncate">
                     {alert.senderName}
                   </span>
                   {coords ? (
@@ -63,14 +63,14 @@ export const RealAlertSelector: React.FC<RealAlertSelectorProps> = ({
                       GPS
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1 text-[10px] text-[#94A3B8]">
+                    <span className="inline-flex items-center gap-1 text-[10px] text-[#A3A3A3]">
                       <MapPinOff className="w-3 h-3" />
                       No GPS
                     </span>
                   )}
                 </div>
-                <p className="text-[11px] text-slate-300 truncate mt-1">{alert.message}</p>
-                <div className="flex items-center justify-between text-[10px] text-[#94A3B8] mt-1.5">
+                <p className="text-[11px] text-[#F0EDE8]/80 truncate mt-1">{alert.message}</p>
+                <div className="flex items-center justify-between text-[10px] text-[#A3A3A3] mt-1.5">
                   <span>
                     {alert.hopCount} {alert.hopCount === 1 ? 'hop' : 'hops'} • GW: {alert.gatewayName}
                   </span>

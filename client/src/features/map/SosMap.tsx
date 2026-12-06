@@ -18,9 +18,9 @@ const sosRedIcon = L.divIcon({
     width: 24px;
     height: 24px;
     border-radius: 9999px;
-    background-color: #EF4444;
-    border: 3px solid #F8FAFC;
-    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.35), 0 4px 10px rgba(0,0,0,0.5);
+    background-color: #E5484D;
+    border: 3px solid #F0EDE8;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.6);
   "></div>`,
   iconSize: [24, 24],
   iconAnchor: [12, 12],
@@ -97,10 +97,10 @@ const FitBoundsButton: React.FC<FitBoundsButtonProps> = ({ geolocatedAlerts }) =
     <button
       type="button"
       onClick={handleFit}
-      className="absolute top-3 right-3 z-[400] flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-[#111C2E]/95 hover:bg-[#17243A] border border-slate-700 text-xs font-medium text-[#F8FAFC] shadow-lg cursor-pointer"
+      className="absolute top-3 right-3 z-[400] flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-[#202020]/95 hover:bg-[#343434] border border-[#383838] text-xs font-medium text-[#F0EDE8] shadow-lg cursor-pointer"
       title="Fit all SOS markers in view"
     >
-      <Maximize2 className="w-3.5 h-3.5 text-[#38BDF8]" />
+      <Maximize2 className="w-3.5 h-3.5 text-[#F97316]" />
       <span>Fit Markers</span>
     </button>
   );
@@ -133,15 +133,15 @@ export const SosMap: React.FC<SosMapProps> = ({
   }, [alerts]);
 
   return (
-    <div className="bg-[#111C2E] border border-slate-800 rounded-lg overflow-hidden flex flex-col h-full min-h-[420px]">
-      <div className="px-4 py-2.5 border-b border-slate-800 flex items-center justify-between">
+    <div className="bg-[#202020] border border-[#383838] rounded-lg overflow-hidden flex flex-col h-full min-h-[420px]">
+      <div className="px-4 py-2.5 border-b border-[#383838] flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <MapPin className="w-4 h-4 text-[#EF4444]" />
-          <h2 className="text-sm font-semibold text-[#F8FAFC]">
+          <MapPin className="w-4 h-4 text-[#E5484D]" />
+          <h2 className="text-sm font-semibold text-[#F0EDE8]">
             Operational GIS Map (OpenStreetMap)
           </h2>
         </div>
-        <span className="text-xs text-[#94A3B8]">
+        <span className="text-xs text-[#A3A3A3]">
           {geolocatedAlerts.length} plotted{' '}
           {geolocatedAlerts.length === 1 ? 'marker' : 'markers'}
         </span>
@@ -182,37 +182,37 @@ export const SosMap: React.FC<SosMapProps> = ({
             >
               <Popup className="hoplink-popup" maxWidth={320}>
                 <div className="space-y-1.5 text-xs min-w-[230px]">
-                  <div className="flex items-center justify-between border-b border-slate-700 pb-1">
-                    <span className="font-bold text-[#F8FAFC]">{alert.senderName}</span>
-                    <span className="px-1.5 py-0.5 rounded bg-[#EF4444]/20 text-[#EF4444] font-semibold text-[10px]">
+                  <div className="flex items-center justify-between border-b border-[#383838] pb-1">
+                    <span className="font-bold text-[#F0EDE8]">{alert.senderName}</span>
+                    <span className="px-1.5 py-0.5 rounded bg-[#E5484D]/20 text-[#E5484D] font-semibold text-[10px]">
                       SOS
                     </span>
                   </div>
-                  <p className="text-slate-100 font-medium break-words">{alert.message}</p>
-                  <div className="space-y-0.5 text-[11px] text-[#94A3B8] pt-1">
+                  <p className="text-[#F0EDE8] font-medium break-words">{alert.message}</p>
+                  <div className="space-y-0.5 text-[11px] text-[#A3A3A3] pt-1">
                     <div>
-                      <strong className="text-slate-300">Created:</strong>{' '}
+                      <strong className="text-[#F0EDE8]">Created:</strong>{' '}
                       {formatTimestamp(alert.createdAtMs)}
                     </div>
                     <div>
-                      <strong className="text-slate-300">Coordinates:</strong>{' '}
+                      <strong className="text-[#F0EDE8]">Coordinates:</strong>{' '}
                       {coords.latitude.toFixed(6)}, {coords.longitude.toFixed(6)}
                     </div>
                     <div>
-                      <strong className="text-slate-300">Accuracy:</strong>{' '}
+                      <strong className="text-[#F0EDE8]">Accuracy:</strong>{' '}
                       {alert.accuracyMeters !== null
                         ? `${alert.accuracyMeters} m`
                         : 'Accuracy unavailable'}
                     </div>
                     <div>
-                      <strong className="text-slate-300">Hops:</strong> {alert.hopCount}
+                      <strong className="text-[#F0EDE8]">Hops:</strong> {alert.hopCount}
                     </div>
                     <div className="break-words">
-                      <strong className="text-slate-300">Hop Path:</strong>{' '}
+                      <strong className="text-[#F0EDE8]">Hop Path:</strong>{' '}
                       {alert.hopPath.join(' → ')}
                     </div>
                     <div className="font-mono text-[10px] break-all pt-0.5">
-                      <strong className="text-slate-300">Packet ID:</strong> {alert.packetId}
+                      <strong className="text-[#F0EDE8]">Packet ID:</strong> {alert.packetId}
                     </div>
                   </div>
                 </div>

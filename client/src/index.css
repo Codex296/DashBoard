@@ -6,8 +6,8 @@
 }
 
 body {
-  background-color: #0B1220;
-  color: #F8FAFC;
+  background-color: #121212;
+  color: #F0EDE8;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
@@ -18,41 +18,41 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0B1220;
+  background: #121212;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1E293B;
+  background: #343434;
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #383838;
 }
 
 /* Leaflet dark command-center popup styling */
 .hoplink-popup .leaflet-popup-content-wrapper {
-  background-color: #111C2E;
-  color: #F8FAFC;
-  border: 1px solid #334155;
+  background-color: #202020;
+  color: #F0EDE8;
+  border: 1px solid #383838;
   border-radius: 8px;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
 }
 
 .hoplink-popup .leaflet-popup-tip {
-  background-color: #111C2E;
-  border: 1px solid #334155;
+  background-color: #202020;
+  border: 1px solid #383838;
 }
 
 .hoplink-popup .leaflet-popup-close-button {
-  color: #94A3B8;
+  color: #A3A3A3;
 }
 
 .hoplink-popup .leaflet-popup-close-button:hover {
-  color: #F8FAFC;
+  color: #F0EDE8;
 }
 
 .leaflet-container {
-  background-color: #0B1220;
+  background-color: #121212;
   font-family: inherit;
 }

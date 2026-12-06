@@ -64,7 +64,7 @@ export const SimulationControls: React.FC<SimulationControlsProps> = ({
   const speeds: PlaybackSpeed[] = [0.5, 1, 2];
 
   return (
-    <div className="bg-[#111C2E] border border-slate-800 rounded-lg p-4 space-y-3">
+    <div className="bg-[#202020] border border-[#383838] rounded-lg p-4 space-y-3">
       {/* Top Row: Controls & Speed */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
@@ -73,7 +73,7 @@ export const SimulationControls: React.FC<SimulationControlsProps> = ({
               type="button"
               disabled={disabled || totalSteps === 0}
               onClick={onPlay}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-[#22C55E] hover:bg-[#16A34A] disabled:opacity-40 text-[#071018] font-semibold text-xs cursor-pointer"
+              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-[#22C55E] hover:bg-[#22C55E]/90 disabled:opacity-40 text-[#121212] font-semibold text-xs cursor-pointer"
             >
               <Play className="w-3.5 h-3.5" />
               Play
@@ -85,7 +85,7 @@ export const SimulationControls: React.FC<SimulationControlsProps> = ({
               type="button"
               disabled={disabled}
               onClick={onPause}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-[#F59E0B] hover:bg-[#D97706] text-[#071018] font-semibold text-xs cursor-pointer"
+              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-[#EAB308] hover:bg-[#EAB308]/90 text-[#121212] font-semibold text-xs cursor-pointer"
             >
               <Pause className="w-3.5 h-3.5" />
               Pause
@@ -97,7 +97,7 @@ export const SimulationControls: React.FC<SimulationControlsProps> = ({
               type="button"
               disabled={disabled}
               onClick={onResume}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-[#22C55E] hover:bg-[#16A34A] text-[#071018] font-semibold text-xs cursor-pointer"
+              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-[#22C55E] hover:bg-[#22C55E]/90 text-[#121212] font-semibold text-xs cursor-pointer"
             >
               <Play className="w-3.5 h-3.5" />
               Resume
@@ -108,9 +108,9 @@ export const SimulationControls: React.FC<SimulationControlsProps> = ({
             type="button"
             disabled={disabled || totalSteps === 0}
             onClick={onReplay}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#17243A] hover:bg-slate-700 disabled:opacity-40 border border-slate-700 text-[#F8FAFC] text-xs cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#343434] hover:bg-[#383838] disabled:opacity-40 border border-[#383838] text-[#F0EDE8] text-xs cursor-pointer"
           >
-            <RefreshCw className="w-3.5 h-3.5 text-[#38BDF8]" />
+            <RefreshCw className="w-3.5 h-3.5 text-[#F97316]" />
             Replay
           </button>
 
@@ -118,7 +118,7 @@ export const SimulationControls: React.FC<SimulationControlsProps> = ({
             type="button"
             disabled={disabled || totalSteps === 0}
             onClick={onReset}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#17243A] hover:bg-slate-700 disabled:opacity-40 border border-slate-700 text-[#94A3B8] hover:text-[#F8FAFC] text-xs cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#343434] hover:bg-[#383838] disabled:opacity-40 border border-[#383838] text-[#A3A3A3] hover:text-[#F0EDE8] text-xs cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             Reset
@@ -130,7 +130,7 @@ export const SimulationControls: React.FC<SimulationControlsProps> = ({
               disabled={disabled || totalSteps === 0 || currentStepIndex === 0}
               onClick={onPrevStep}
               aria-label="Previous step"
-              className="p-1.5 rounded-md bg-[#17243A] hover:bg-slate-700 disabled:opacity-40 border border-slate-700 text-[#F8FAFC] cursor-pointer"
+              className="p-1.5 rounded-md bg-[#343434] hover:bg-[#383838] disabled:opacity-40 border border-[#383838] text-[#F0EDE8] cursor-pointer"
               title="Previous Step"
             >
               <SkipBack className="w-3.5 h-3.5" />
@@ -140,7 +140,7 @@ export const SimulationControls: React.FC<SimulationControlsProps> = ({
               disabled={disabled || totalSteps === 0 || currentStepIndex >= totalSteps - 1}
               onClick={onNextStep}
               aria-label="Next step"
-              className="p-1.5 rounded-md bg-[#17243A] hover:bg-slate-700 disabled:opacity-40 border border-slate-700 text-[#F8FAFC] cursor-pointer"
+              className="p-1.5 rounded-md bg-[#343434] hover:bg-[#383838] disabled:opacity-40 border border-[#383838] text-[#F0EDE8] cursor-pointer"
               title="Next Step"
             >
               <SkipForward className="w-3.5 h-3.5" />
@@ -150,8 +150,8 @@ export const SimulationControls: React.FC<SimulationControlsProps> = ({
 
         {/* Playback Speed */}
         <div className="flex items-center gap-2 text-xs">
-          <span className="text-[#94A3B8]">Speed:</span>
-          <div className="flex items-center rounded-md overflow-hidden border border-slate-700">
+          <span className="text-[#A3A3A3]">Speed:</span>
+          <div className="flex items-center rounded-md overflow-hidden border border-[#383838]">
             {speeds.map((s) => (
               <button
                 key={s}
@@ -159,8 +159,8 @@ export const SimulationControls: React.FC<SimulationControlsProps> = ({
                 onClick={() => onSpeedChange(s)}
                 className={`px-2.5 py-1 text-xs font-mono cursor-pointer ${
                   speed === s
-                    ? 'bg-[#38BDF8] text-[#071018] font-bold'
-                    : 'bg-[#17243A] text-[#94A3B8] hover:text-[#F8FAFC]'
+                    ? 'bg-[#F97316] text-[#121212] font-bold'
+                    : 'bg-[#343434] text-[#A3A3A3] hover:text-[#F0EDE8]'
                 }`}
               >
                 {s}x
@@ -173,28 +173,28 @@ export const SimulationControls: React.FC<SimulationControlsProps> = ({
       {/* Progress Bar & Status */}
       <div className="space-y-1.5">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span className="font-medium text-[#F8FAFC]" data-testid="animation-status-text">
+          <span className="font-medium text-[#F0EDE8]" data-testid="animation-status-text">
             {!hasStarted
               ? 'Ready to start'
               : currentStep
                 ? currentStep.title
                 : 'No steps'}
           </span>
-          <span className="font-mono text-[#38BDF8]" data-testid="hop-counter-text">
+          <span className="font-mono text-[#F97316]" data-testid="hop-counter-text">
             Hop {currentStep?.hopNumber ?? 0} / {totalHops} • Step{' '}
             {totalSteps > 0 ? currentStepIndex + 1 : 0} / {totalSteps}
           </span>
         </div>
 
-        <div className="w-full h-2 bg-[#0B1220] rounded-full overflow-hidden border border-slate-800">
+        <div className="w-full h-2 bg-[#121212] rounded-full overflow-hidden border border-[#383838]">
           <div
-            className="h-full bg-[#38BDF8] transition-[width] duration-75"
+            className="h-full bg-[#F97316] transition-[width] duration-75"
             style={{ width: `${hasStarted ? overallPercent : 0}%` }}
           />
         </div>
 
         {hasStarted && currentStep && (
-          <p className="text-xs text-[#94A3B8]">{currentStep.description}</p>
+          <p className="text-xs text-[#A3A3A3]">{currentStep.description}</p>
         )}
       </div>
 
@@ -211,10 +211,10 @@ export const SimulationControls: React.FC<SimulationControlsProps> = ({
                 onClick={() => onJumpToStep(idx)}
                 className={`px-2.5 py-1 rounded text-[11px] whitespace-nowrap border cursor-pointer transition-colors ${
                   isActive
-                    ? 'bg-[#38BDF8]/20 border-[#38BDF8] text-[#38BDF8] font-semibold'
+                    ? 'bg-[#F97316]/20 border-[#F97316] text-[#F97316] font-semibold'
                     : isPast
                       ? 'bg-[#22C55E]/15 border-[#22C55E]/40 text-[#22C55E]'
-                      : 'bg-[#0B1220] border-slate-800 text-[#94A3B8] hover:text-[#F8FAFC]'
+                      : 'bg-[#121212] border-[#383838] text-[#A3A3A3] hover:text-[#F0EDE8]'
                 }`}
               >
                 {idx + 1}. {step.title}

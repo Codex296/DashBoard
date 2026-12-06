@@ -50,14 +50,14 @@ export const PacketInspector: React.FC<PacketInspectorProps> = ({
   onRemoveNode,
 }) => {
   return (
-    <div className="bg-[#111C2E] border border-slate-800 rounded-lg p-4 space-y-4 text-xs h-full overflow-y-auto">
+    <div className="bg-[#202020] border border-[#383838] rounded-lg p-4 space-y-4 text-xs h-full overflow-y-auto">
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-slate-800 pb-2.5">
-        <h3 className="text-sm font-semibold text-[#F8FAFC]">Packet Inspector</h3>
+      <div className="flex items-center justify-between border-b border-[#383838] pb-2.5">
+        <h3 className="text-sm font-semibold text-[#F0EDE8]">Packet Inspector</h3>
         <span
           className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded border ${
             packet.isSimulated
-              ? 'bg-[#F59E0B]/15 text-[#F59E0B] border-[#F59E0B]/40'
+              ? 'bg-[#EAB308]/15 text-[#EAB308] border-[#EAB308]/40'
               : 'bg-[#22C55E]/15 text-[#22C55E] border-[#22C55E]/40'
           }`}
         >
@@ -67,15 +67,15 @@ export const PacketInspector: React.FC<PacketInspectorProps> = ({
 
       {/* Editable Simulated Message & GPS Toggle (Mock Mode) */}
       {packet.isSimulated && onMessageChange && onToggleGps && (
-        <div className="space-y-2.5 bg-[#0B1220]/80 border border-slate-800 rounded-md p-3">
+        <div className="space-y-2.5 bg-[#121212]/80 border border-[#383838] rounded-md p-3">
           <div className="flex items-center justify-between">
             <label
               htmlFor="sim-sos-message"
-              className="text-[11px] font-semibold text-[#94A3B8] uppercase"
+              className="text-[11px] font-semibold text-[#A3A3A3] uppercase"
             >
               Simulated SOS Message
             </label>
-            <label className="inline-flex items-center gap-1.5 cursor-pointer text-[11px] text-[#F8FAFC]">
+            <label className="inline-flex items-center gap-1.5 cursor-pointer text-[11px] text-[#F0EDE8]">
               <input
                 type="checkbox"
                 checked={Boolean(gpsEnabled)}
@@ -92,7 +92,7 @@ export const PacketInspector: React.FC<PacketInspectorProps> = ({
             disabled={!canEditMessage}
             value={packet.message}
             onChange={(e) => onMessageChange(e.target.value)}
-            className="w-full bg-[#111C2E] border border-slate-700 rounded px-2.5 py-1.5 text-xs text-[#F8FAFC] disabled:opacity-60 focus:outline-none focus:border-[#38BDF8]"
+            className="w-full bg-[#202020] border border-[#383838] rounded px-2.5 py-1.5 text-xs text-[#F0EDE8] disabled:opacity-60 focus:outline-none focus:border-[#F97316]"
           />
 
           {canEditMessage && (
@@ -102,7 +102,7 @@ export const PacketInspector: React.FC<PacketInspectorProps> = ({
                   key={idx}
                   type="button"
                   onClick={() => onMessageChange(preset)}
-                  className="text-[10px] px-2 py-0.5 rounded bg-[#17243A] hover:bg-slate-700 text-[#94A3B8] hover:text-[#F8FAFC] border border-slate-700/70 cursor-pointer"
+                  className="text-[10px] px-2 py-0.5 rounded bg-[#343434] hover:bg-[#383838] text-[#A3A3A3] hover:text-[#F0EDE8] border border-[#383838] cursor-pointer"
                 >
                   Preset {idx + 1}
                 </button>
@@ -114,18 +114,18 @@ export const PacketInspector: React.FC<PacketInspectorProps> = ({
 
       {/* Packet Fields */}
       <div className="space-y-2">
-        <div className="bg-[#0B1220]/70 border border-slate-800 rounded p-2.5">
-          <span className="text-[10px] text-[#94A3B8] block">Delivery State</span>
+        <div className="bg-[#121212]/70 border border-[#383838] rounded p-2.5">
+          <span className="text-[10px] text-[#A3A3A3] block">Delivery State</span>
           <span
             data-testid="inspector-delivery-state"
             className={`text-xs font-bold mt-0.5 block ${
               packet.deliveryState === 'DELIVERED'
                 ? 'text-[#22C55E]'
                 : packet.deliveryState === 'BLOCKED'
-                  ? 'text-[#EF4444]'
+                  ? 'text-[#E5484D]'
                   : packet.deliveryState === 'WAITING_FOR_GATEWAY'
-                    ? 'text-[#F59E0B]'
-                    : 'text-[#38BDF8]'
+                    ? 'text-[#EAB308]'
+                    : 'text-[#F97316]'
             }`}
           >
             {packet.deliveryState.replace(/_/g, ' ')}
@@ -148,42 +148,42 @@ export const PacketInspector: React.FC<PacketInspectorProps> = ({
         <InspectorField label="Created At" value={formatTimestamp(packet.createdAtMs)} />
 
         {!packet.isSimulated && (
-          <div className="bg-[#0B1220]/70 border border-slate-800 rounded p-2.5">
-            <span className="text-[10px] text-[#94A3B8] block">Recorded Message</span>
-            <p className="text-xs text-[#F8FAFC] mt-0.5 break-words">{packet.message}</p>
+          <div className="bg-[#121212]/70 border border-[#383838] rounded p-2.5">
+            <span className="text-[10px] text-[#A3A3A3] block">Recorded Message</span>
+            <p className="text-xs text-[#F0EDE8] mt-0.5 break-words">{packet.message}</p>
           </div>
         )}
 
-        <div className="bg-[#0B1220]/70 border border-slate-800 rounded p-2.5">
-          <span className="text-[10px] text-[#94A3B8] block">Hop Path</span>
-          <span className="text-xs font-mono text-[#F8FAFC] mt-0.5 block break-words">
+        <div className="bg-[#121212]/70 border border-[#383838] rounded p-2.5">
+          <span className="text-[10px] text-[#A3A3A3] block">Hop Path</span>
+          <span className="text-xs font-mono text-[#F0EDE8] mt-0.5 block break-words">
             {packet.hopPath.length > 0 ? packet.hopPath.join(' → ') : 'Unavailable'}
           </span>
         </div>
 
         {/* GPS Status */}
-        <div className="bg-[#0B1220]/70 border border-slate-800 rounded p-2.5">
+        <div className="bg-[#121212]/70 border border-[#383838] rounded p-2.5">
           <div className="flex items-center justify-between mb-1">
-            <span className="text-[10px] text-[#94A3B8]">GPS Availability</span>
+            <span className="text-[10px] text-[#A3A3A3]">GPS Availability</span>
             {packet.gpsAvailable ? (
               <span className="inline-flex items-center gap-1 text-[10px] text-[#22C55E] font-semibold">
                 <MapPin className="w-3 h-3" />
                 {packet.isSimulated ? 'SIMULATED GPS' : 'AVAILABLE'}
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1 text-[10px] text-[#94A3B8]">
+              <span className="inline-flex items-center gap-1 text-[10px] text-[#A3A3A3]">
                 <MapPinOff className="w-3 h-3" />
                 Unavailable
               </span>
             )}
           </div>
           {packet.gpsAvailable && packet.latitude !== null && packet.longitude !== null ? (
-            <div className="font-mono text-[11px] text-[#F8FAFC]">
+            <div className="font-mono text-[11px] text-[#F0EDE8]">
               {packet.latitude.toFixed(4)}, {packet.longitude.toFixed(4)}
               {packet.isSimulated && (
-                <span className="text-[#F59E0B] ml-1.5">(Simulated)</span>
+                <span className="text-[#EAB308] ml-1.5">(Simulated)</span>
               )}
-              <span className="block text-[10px] text-[#94A3B8] mt-0.5">
+              <span className="block text-[10px] text-[#A3A3A3] mt-0.5">
                 Accuracy:{' '}
                 {packet.accuracyMeters !== null
                   ? `${packet.accuracyMeters} m`
@@ -191,17 +191,17 @@ export const PacketInspector: React.FC<PacketInspectorProps> = ({
               </span>
             </div>
           ) : (
-            <span className="text-xs text-[#94A3B8]">GPS location unavailable</span>
+            <span className="text-xs text-[#A3A3A3]">GPS location unavailable</span>
           )}
         </div>
       </div>
 
       {/* Selected Node Simulation Controls */}
       {selectedNode && (
-        <div className="border-t border-slate-800 pt-3 space-y-2.5">
+        <div className="border-t border-[#383838] pt-3 space-y-2.5">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-[#F8FAFC] flex items-center gap-1.5">
-              <Cpu className="w-3.5 h-3.5 text-[#38BDF8]" />
+            <span className="text-xs font-semibold text-[#F0EDE8] flex items-center gap-1.5">
+              <Cpu className="w-3.5 h-3.5 text-[#F97316]" />
               Node: {selectedNode.name} ({selectedNode.code})
             </span>
             {canEditNodes &&
@@ -211,7 +211,7 @@ export const PacketInspector: React.FC<PacketInspectorProps> = ({
                 <button
                   type="button"
                   onClick={() => onRemoveNode(selectedNode.id)}
-                  className="text-[#EF4444] hover:text-red-300 p-1 cursor-pointer"
+                  className="text-[#E5484D] hover:text-[#E5484D]/80 p-1 cursor-pointer"
                   title="Remove simulated node"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
@@ -220,9 +220,9 @@ export const PacketInspector: React.FC<PacketInspectorProps> = ({
           </div>
 
           {canEditNodes && onUpdateNode && selectedNode.role !== 'dashboard' ? (
-            <div className="space-y-2 bg-[#17243A]/60 border border-slate-700/60 rounded p-2.5">
+            <div className="space-y-2 bg-[#343434]/60 border border-[#383838] rounded p-2.5">
               <div>
-                <label className="text-[10px] text-[#94A3B8] block mb-1">
+                <label className="text-[10px] text-[#A3A3A3] block mb-1">
                   Simulated Role
                 </label>
                 <select
@@ -230,7 +230,7 @@ export const PacketInspector: React.FC<PacketInspectorProps> = ({
                   onChange={(e) =>
                     onUpdateNode(selectedNode.id, { role: e.target.value as NodeRole })
                   }
-                  className="w-full bg-[#0B1220] border border-slate-700 rounded px-2 py-1 text-xs text-[#F8FAFC]"
+                  className="w-full bg-[#121212] border border-[#383838] rounded px-2 py-1 text-xs text-[#F0EDE8]"
                 >
                   <option value="sender">Citizen / Original Sender</option>
                   <option value="relay">Relay</option>
@@ -249,7 +249,7 @@ export const PacketInspector: React.FC<PacketInspectorProps> = ({
                   className={`flex items-center justify-center gap-1.5 px-2 py-1.5 rounded border text-[11px] font-medium cursor-pointer ${
                     selectedNode.online
                       ? 'bg-[#22C55E]/15 border-[#22C55E]/40 text-[#22C55E]'
-                      : 'bg-[#EF4444]/15 border-[#EF4444]/40 text-[#EF4444]'
+                      : 'bg-[#E5484D]/15 border-[#E5484D]/40 text-[#E5484D]'
                   }`}
                 >
                   {selectedNode.online ? (
@@ -270,20 +270,20 @@ export const PacketInspector: React.FC<PacketInspectorProps> = ({
                   }
                   className={`flex items-center justify-center gap-1.5 px-2 py-1.5 rounded border text-[11px] font-medium cursor-pointer ${
                     selectedNode.hasInternet
-                      ? 'bg-[#38BDF8]/15 border-[#38BDF8]/40 text-[#38BDF8]'
-                      : 'bg-slate-800 border-slate-700 text-[#94A3B8]'
+                      ? 'bg-[#F97316]/15 border-[#F97316]/40 text-[#F97316]'
+                      : 'bg-[#202020] border-[#383838] text-[#A3A3A3]'
                   }`}
                 >
                   <Globe className="w-3 h-3" />
                   {selectedNode.hasInternet ? 'Internet On' : 'No Internet'}
                 </button>
               </div>
-              <p className="text-[10px] text-[#94A3B8]">
+              <p className="text-[10px] text-[#A3A3A3]">
                 Simulation-only controls. Does not affect real Android devices.
               </p>
             </div>
           ) : (
-            <p className="text-[11px] text-[#94A3B8]">
+            <p className="text-[11px] text-[#A3A3A3]">
               Role: {selectedNode.role} • Status: {selectedNode.online ? 'Online' : 'Offline'}
             </p>
           )}
@@ -291,7 +291,7 @@ export const PacketInspector: React.FC<PacketInspectorProps> = ({
       )}
 
       {packet.isSimulated && packet.gpsAvailable && (
-        <p className="text-[10px] text-[#94A3B8]">
+        <p className="text-[10px] text-[#A3A3A3]">
           Simulated coordinates ({SIMULATED_COORDINATES.latitude},{' '}
           {SIMULATED_COORDINATES.longitude}) are for demo display only.
         </p>
@@ -305,10 +305,10 @@ const InspectorField: React.FC<{ label: string; value: string; mono?: boolean }>
   value,
   mono,
 }) => (
-  <div className="bg-[#0B1220]/70 border border-slate-800 rounded p-2 min-w-0">
-    <span className="text-[10px] text-[#94A3B8] block">{label}</span>
+  <div className="bg-[#121212]/70 border border-[#383838] rounded p-2 min-w-0">
+    <span className="text-[10px] text-[#A3A3A3] block">{label}</span>
     <span
-      className={`text-xs text-[#F8FAFC] break-all block mt-0.5 ${mono ? 'font-mono' : ''}`}
+      className={`text-xs text-[#F0EDE8] break-all block mt-0.5 ${mono ? 'font-mono' : ''}`}
     >
       {value}
     </span>

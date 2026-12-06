@@ -141,19 +141,19 @@ export const NetworkTopology: React.FC<NetworkTopologyProps> = ({
   };
 
   return (
-    <div className="bg-[#091517] border border-emerald-950/80 rounded-lg overflow-hidden flex flex-col">
+    <div className="bg-[#181818] border border-[#383838] rounded-lg overflow-hidden flex flex-col">
       {/* Canvas Top Bar */}
-      <div className="px-4 py-2.5 bg-[#0D1A22] border-b border-slate-800/90 flex flex-wrap items-center justify-between gap-2">
+      <div className="px-4 py-2.5 bg-[#202020] border-b border-[#383838] flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2.5">
-          <Radio className="w-4 h-4 text-[#22C55E]" />
-          <span className="text-xs font-semibold text-[#F8FAFC] tracking-wide">
+          <Radio className="w-4 h-4 text-[#F97316]" />
+          <span className="text-xs font-semibold text-[#F0EDE8] tracking-wide">
             Mesh Network Topology
           </span>
           <span
             className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${
               modeBadge === 'SIMULATED'
-                ? 'bg-[#F59E0B]/15 text-[#F59E0B] border-[#F59E0B]/40'
-                : 'bg-[#38BDF8]/15 text-[#38BDF8] border-[#38BDF8]/40'
+                ? 'bg-[#EAB308]/15 text-[#EAB308] border-[#EAB308]/40'
+                : 'bg-[#F97316]/15 text-[#F97316] border-[#F97316]/40'
             }`}
           >
             {modeBadge}
@@ -166,7 +166,7 @@ export const NetworkTopology: React.FC<NetworkTopologyProps> = ({
               <button
                 type="button"
                 onClick={onAddNode}
-                className="flex items-center gap-1 px-2.5 py-1 rounded bg-[#17243A] hover:bg-slate-700 border border-slate-700 text-[#F8FAFC] cursor-pointer"
+                className="flex items-center gap-1 px-2.5 py-1 rounded bg-[#343434] hover:bg-[#383838] border border-[#383838] text-[#F0EDE8] cursor-pointer"
               >
                 <Plus className="w-3 h-3 text-[#22C55E]" />
                 Add Node
@@ -181,8 +181,8 @@ export const NetworkTopology: React.FC<NetworkTopologyProps> = ({
                 }}
                 className={`flex items-center gap-1 px-2.5 py-1 rounded border cursor-pointer ${
                   isLinkingMode
-                    ? 'bg-[#38BDF8]/20 border-[#38BDF8] text-[#38BDF8]'
-                    : 'bg-[#17243A] hover:bg-slate-700 border-slate-700 text-[#F8FAFC]'
+                    ? 'bg-[#F97316]/20 border-[#F97316] text-[#F97316]'
+                    : 'bg-[#343434] hover:bg-[#383838] border-[#383838] text-[#F0EDE8]'
                 }`}
               >
                 <Link2 className="w-3 h-3" />
@@ -201,7 +201,7 @@ export const NetworkTopology: React.FC<NetworkTopologyProps> = ({
                   setLinkSourceId(null);
                   onResetTopology();
                 }}
-                className="flex items-center gap-1 px-2.5 py-1 rounded bg-[#17243A] hover:bg-slate-700 border border-slate-700 text-[#94A3B8] hover:text-[#F8FAFC] cursor-pointer"
+                className="flex items-center gap-1 px-2.5 py-1 rounded bg-[#343434] hover:bg-[#383838] border border-[#383838] text-[#A3A3A3] hover:text-[#F0EDE8] cursor-pointer"
               >
                 <RotateCcw className="w-3 h-3" />
                 Reset Topology
@@ -228,25 +228,12 @@ export const NetworkTopology: React.FC<NetworkTopologyProps> = ({
               height="24"
               patternUnits="userSpaceOnUse"
             >
-              <circle cx="2" cy="2" r="1" fill="#1E3A3A" opacity="0.65" />
+              <circle cx="2" cy="2" r="1" fill="#383838" opacity="0.6" />
             </pattern>
-
-            <radialGradient id="hoplink-bg-glow" cx="50%" cy="50%" r="60%">
-              <stop offset="0%" stopColor="#0E2422" />
-              <stop offset="100%" stopColor="#071018" />
-            </radialGradient>
-
-            <filter id="packet-glow" x="-50%" y="-50%" width="200%" height="200%">
-              <feGaussianBlur stdDeviation="4" result="blur" />
-              <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
           </defs>
 
           {/* Background & Dotted Grid */}
-          <rect width="900" height="460" fill="url(#hoplink-bg-glow)" />
+          <rect width="900" height="460" fill="#121212" />
           <rect width="900" height="460" fill="url(#hoplink-dot-grid)" />
 
           {/* Simulated Wireless Coverage Circles (Illustrative Only) */}
@@ -258,8 +245,8 @@ export const NetworkTopology: React.FC<NetworkTopologyProps> = ({
                   cx={node.x}
                   cy={node.y}
                   r={node.coverageRadius}
-                  fill={node.online ? 'rgba(34, 197, 94, 0.04)' : 'rgba(239, 68, 68, 0.03)'}
-                  stroke={node.online ? 'rgba(56, 189, 248, 0.22)' : 'rgba(239, 68, 68, 0.2)'}
+                  fill={node.online ? 'rgba(249, 115, 22, 0.04)' : 'rgba(229, 72, 77, 0.04)'}
+                  stroke={node.online ? 'rgba(249, 115, 22, 0.22)' : 'rgba(229, 72, 77, 0.22)'}
                   strokeWidth="1"
                   strokeDasharray="4 4"
                 />
@@ -278,16 +265,16 @@ export const NetworkTopology: React.FC<NetworkTopologyProps> = ({
             const isActiveNow = currentStep?.linkId === link.id && hasStarted;
             const isPlannedRoute = routeLinkIds.has(link.id);
 
-            let stroke = '#334155';
+            let stroke = '#383838';
             let strokeWidth = 2;
             let dashArray: string | undefined = '6 5';
 
             if (isEndpointOffline) {
-              stroke = '#EF4444';
+              stroke = '#E5484D';
               strokeWidth = 2;
               dashArray = '5 5';
             } else if (isActiveNow) {
-              stroke = '#38BDF8';
+              stroke = '#F97316';
               strokeWidth = 4;
               dashArray = undefined;
             } else if (isTraversed) {
@@ -295,7 +282,7 @@ export const NetworkTopology: React.FC<NetworkTopologyProps> = ({
               strokeWidth = 3;
               dashArray = undefined;
             } else if (isPlannedRoute) {
-              stroke = '#0EA5E9';
+              stroke = '#F97316';
               strokeWidth = 2.5;
               dashArray = '6 4';
             }
@@ -322,8 +309,8 @@ export const NetworkTopology: React.FC<NetworkTopologyProps> = ({
                       cx={(fromNode.x + toNode.x) / 2}
                       cy={(fromNode.y + toNode.y) / 2}
                       r={8}
-                      fill="#0B1220"
-                      stroke="#475569"
+                      fill="#181818"
+                      stroke="#383838"
                       strokeWidth="1"
                     />
                     <text
@@ -331,7 +318,7 @@ export const NetworkTopology: React.FC<NetworkTopologyProps> = ({
                       y={(fromNode.y + toNode.y) / 2 + 3.5}
                       textAnchor="middle"
                       fontSize="10"
-                      fill="#94A3B8"
+                      fill="#A3A3A3"
                     >
                       ×
                     </text>
@@ -362,21 +349,21 @@ export const NetworkTopology: React.FC<NetworkTopologyProps> = ({
               currentStep?.deliveryState === 'DELIVERED' &&
               node.role === 'dashboard';
 
-            let ringColor = '#334155';
-            let fillColor = '#0F1E2E';
+            let ringColor = '#383838';
+            let fillColor = '#202020';
             if (!node.online) {
-              ringColor = '#EF4444';
-              fillColor = '#1E1318';
+              ringColor = '#E5484D';
+              fillColor = '#261818';
             } else if (isBlocked) {
-              ringColor = '#EF4444';
+              ringColor = '#E5484D';
             } else if (isWaiting) {
-              ringColor = '#F59E0B';
+              ringColor = '#EAB308';
             } else if (isDelivered || (isCurrent && node.role === 'dashboard')) {
               ringColor = '#22C55E';
             } else if (isCurrent || isTarget) {
-              ringColor = '#38BDF8';
+              ringColor = '#F97316';
             } else if (node.role === 'sender') {
-              ringColor = '#EF4444';
+              ringColor = '#E5484D';
             } else if (node.hasInternet) {
               ringColor = '#22C55E';
             }
@@ -405,9 +392,9 @@ export const NetworkTopology: React.FC<NetworkTopologyProps> = ({
                   <circle
                     r={radius + 10}
                     fill="none"
-                    stroke={isBlocked ? '#EF4444' : isWaiting ? '#F59E0B' : '#38BDF8'}
+                    stroke={isBlocked ? '#E5484D' : isWaiting ? '#EAB308' : '#F97316'}
                     strokeWidth="2"
-                    opacity="0.55"
+                    opacity="0.65"
                   />
                 )}
 
@@ -416,7 +403,7 @@ export const NetworkTopology: React.FC<NetworkTopologyProps> = ({
                   <circle
                     r={radius + 6}
                     fill="none"
-                    stroke="#F8FAFC"
+                    stroke="#F0EDE8"
                     strokeWidth="1.5"
                     strokeDasharray="3 3"
                   />
@@ -436,7 +423,7 @@ export const NetworkTopology: React.FC<NetworkTopologyProps> = ({
                   textAnchor="middle"
                   fontSize={node.role === 'dashboard' ? '13' : '14'}
                   fontWeight="700"
-                  fill="#F8FAFC"
+                  fill="#F0EDE8"
                 >
                   {node.code}
                 </text>
@@ -444,8 +431,8 @@ export const NetworkTopology: React.FC<NetworkTopologyProps> = ({
                 {/* Internet Badge */}
                 {node.hasInternet && node.online && node.role !== 'dashboard' && (
                   <g transform={`translate(${radius - 4}, ${-radius + 4})`}>
-                    <circle r="7" fill="#22C55E" stroke="#091517" strokeWidth="2" />
-                    <text y="3" textAnchor="middle" fontSize="8" fontWeight="700" fill="#071018">
+                    <circle r="7" fill="#22C55E" stroke="#121212" strokeWidth="2" />
+                    <text y="3" textAnchor="middle" fontSize="8" fontWeight="700" fill="#121212">
                       IN
                     </text>
                   </g>
@@ -454,8 +441,8 @@ export const NetworkTopology: React.FC<NetworkTopologyProps> = ({
                 {/* Offline X Badge */}
                 {!node.online && (
                   <g transform={`translate(${radius - 4}, ${-radius + 4})`}>
-                    <circle r="7" fill="#EF4444" stroke="#091517" strokeWidth="2" />
-                    <text y="3" textAnchor="middle" fontSize="9" fontWeight="700" fill="#F8FAFC">
+                    <circle r="7" fill="#E5484D" stroke="#121212" strokeWidth="2" />
+                    <text y="3" textAnchor="middle" fontSize="9" fontWeight="700" fill="#F0EDE8">
                       !
                     </text>
                   </g>
@@ -467,7 +454,7 @@ export const NetworkTopology: React.FC<NetworkTopologyProps> = ({
                   textAnchor="middle"
                   fontSize="11"
                   fontWeight="600"
-                  fill="#F8FAFC"
+                  fill="#F0EDE8"
                 >
                   {node.name}
                 </text>
@@ -475,7 +462,7 @@ export const NetworkTopology: React.FC<NetworkTopologyProps> = ({
                   y={radius + 29}
                   textAnchor="middle"
                   fontSize="9.5"
-                  fill={node.online ? '#94A3B8' : '#EF4444'}
+                  fill={node.online ? '#A3A3A3' : '#E5484D'}
                 >
                   {node.online ? ROLE_LABELS[node.role] : 'OFFLINE'}
                   {typeof node.batteryPct === 'number' && node.role !== 'dashboard'
@@ -486,22 +473,21 @@ export const NetworkTopology: React.FC<NetworkTopologyProps> = ({
             );
           })}
 
-          {/* Animated Glowing SOS Packet */}
+          {/* Animated SOS Packet */}
           {packetPos && (
             <g
               transform={`translate(${packetPos.x}, ${packetPos.y})`}
-              filter="url(#packet-glow)"
               pointerEvents="none"
               data-testid="animated-packet"
             >
-              <circle r="12" fill="rgba(239, 68, 68, 0.28)" />
-              <circle r="7" fill="#EF4444" stroke="#F8FAFC" strokeWidth="2" />
+              <circle r="11" fill="rgba(229, 72, 77, 0.25)" />
+              <circle r="7" fill="#E5484D" stroke="#F0EDE8" strokeWidth="2" />
               <text
                 y="-15"
                 textAnchor="middle"
                 fontSize="9"
                 fontWeight="700"
-                fill="#F8FAFC"
+                fill="#F0EDE8"
               >
                 SOS
               </text>
@@ -510,10 +496,10 @@ export const NetworkTopology: React.FC<NetworkTopologyProps> = ({
         </svg>
 
         {/* Legend & Illustrative Range Note */}
-        <div className="px-4 py-2 bg-[#0B1220]/90 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#94A3B8]">
+        <div className="px-4 py-2 bg-[#181818] border-t border-[#383838] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#A3A3A3]">
           <div className="flex flex-wrap items-center gap-4">
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#EF4444]" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#E5484D]" />
               SOS / Sender
             </span>
             <span className="inline-flex items-center gap-1.5">
@@ -521,15 +507,15 @@ export const NetworkTopology: React.FC<NetworkTopologyProps> = ({
               Internet Gateway / Traversed
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#38BDF8]" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#F97316]" />
               Active Transmission
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-4 border-t-2 border-dashed border-slate-500" />
+              <span className="w-4 border-t-2 border-dashed border-[#A3A3A3]" />
               Inactive / Simulated Range
             </span>
           </div>
-          <span className="text-[10px] text-slate-400">
+          <span className="text-[10px] text-[#A3A3A3]">
             Coverage circles are illustrative visual simulations, not real Bluetooth measurements.
           </span>
         </div>

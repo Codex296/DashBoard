@@ -41,22 +41,22 @@ export const SimulationResults: React.FC<SimulationResultsProps> = ({
     },
     WAITING_FOR_GATEWAY: {
       label: 'WAITING FOR GATEWAY',
-      classes: 'bg-[#F59E0B]/15 text-[#F59E0B] border-[#F59E0B]/40',
+      classes: 'bg-[#EAB308]/15 text-[#EAB308] border-[#EAB308]/40',
       Icon: Clock,
     },
     BLOCKED: {
       label: 'BLOCKED',
-      classes: 'bg-[#EF4444]/15 text-[#EF4444] border-[#EF4444]/40',
+      classes: 'bg-[#E5484D]/15 text-[#E5484D] border-[#E5484D]/40',
       Icon: AlertTriangle,
     },
     READY: {
       label: 'READY',
-      classes: 'bg-slate-800 text-[#94A3B8] border-slate-700',
+      classes: 'bg-[#343434] text-[#A3A3A3] border-[#383838]',
       Icon: ShieldAlert,
     },
     IN_TRANSIT: {
       label: 'IN TRANSIT',
-      classes: 'bg-[#38BDF8]/15 text-[#38BDF8] border-[#38BDF8]/40',
+      classes: 'bg-[#F97316]/15 text-[#F97316] border-[#F97316]/40',
       Icon: Clock,
     },
   }[computation.finalState];
@@ -67,14 +67,14 @@ export const SimulationResults: React.FC<SimulationResultsProps> = ({
   return (
     <div
       data-testid="simulation-results-panel"
-      className="bg-[#111C2E] border border-slate-800 rounded-lg p-4 space-y-3"
+      className="bg-[#202020] border border-[#383838] rounded-lg p-4 space-y-3"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#383838] pb-2.5">
         <div className="flex items-center gap-2">
-          <h3 className="text-sm font-semibold text-[#F8FAFC]">
+          <h3 className="text-sm font-semibold text-[#F0EDE8]">
             {mode === 'mock' ? 'Simulation Results' : 'Recorded Route Replay Summary'}
           </h3>
-          <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-800 text-[#94A3B8]">
+          <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#343434] text-[#A3A3A3]">
             {mode === 'mock' ? 'SIMULATED' : 'RECORDED ROUTE REPLAY'}
           </span>
         </div>
@@ -106,21 +106,21 @@ export const SimulationResults: React.FC<SimulationResultsProps> = ({
         />
       </div>
 
-      <div className="bg-[#0B1220] border border-slate-800 rounded-md p-2.5 text-xs">
-        <span className="text-[#94A3B8] mr-2">Route:</span>
-        <span className="font-mono text-[#F8FAFC]">{routeNames}</span>
+      <div className="bg-[#121212] border border-[#383838] rounded-md p-2.5 text-xs">
+        <span className="text-[#A3A3A3] mr-2">Route:</span>
+        <span className="font-mono text-[#F0EDE8]">{routeNames}</span>
       </div>
 
       {(computation.finalState === 'BLOCKED' || computation.finalState === 'WAITING_FOR_GATEWAY') && (
-        <div className="bg-[#EF4444]/10 border border-[#EF4444]/30 rounded-md p-3 text-xs space-y-1">
-          <p className="font-semibold text-[#EF4444]">
+        <div className="bg-[#E5484D]/10 border border-[#E5484D]/30 rounded-md p-3 text-xs space-y-1">
+          <p className="font-semibold text-[#E5484D]">
             Stopped at:{' '}
             {computation.blockedAtNodeId
               ? nodesMap.get(computation.blockedAtNodeId)?.name ?? computation.blockedAtNodeId
               : 'Unknown'}
           </p>
-          <p className="text-slate-200">{computation.blockedReason}</p>
-          <p className="text-[#94A3B8]">
+          <p className="text-[#F0EDE8]/90">{computation.blockedReason}</p>
+          <p className="text-[#A3A3A3]">
             Alternate route available: {computation.hasAlternateRoute ? 'Yes' : 'No'}
           </p>
         </div>
@@ -130,8 +130,8 @@ export const SimulationResults: React.FC<SimulationResultsProps> = ({
 };
 
 const ResultField: React.FC<{ label: string; value: string }> = ({ label, value }) => (
-  <div className="bg-[#17243A] border border-slate-700/60 rounded p-2.5">
-    <span className="text-[10px] text-[#94A3B8] block">{label}</span>
-    <span className="text-xs font-semibold text-[#F8FAFC] mt-0.5 block truncate">{value}</span>
+  <div className="bg-[#343434] border border-[#383838] rounded p-2.5">
+    <span className="text-[10px] text-[#A3A3A3] block">{label}</span>
+    <span className="text-xs font-semibold text-[#F0EDE8] mt-0.5 block truncate">{value}</span>
   </div>
 );
